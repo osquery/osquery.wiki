@@ -30,9 +30,10 @@ IN (
 -- path (with arguments) of the executable to be ran.
 SELECT name, program || program_arguments AS executable 
 FROM launchd 
-WHERE run_at_load = 'true' 
-AND keep_alive = 'true' AND 
-(program != '' OR program_arguments != '');
+WHERE 
+  (run_at_load = 'true' AND keep_alive = 'true') 
+AND 
+  (program != '' OR program_arguments != '');
 ```
 
 These queries can be:
