@@ -17,7 +17,7 @@ SQL tables are implemented via an easily extendable API. A bunch of tables alrea
 --
 -- using a join:
 SELECT DISTINCT name, pid
-FROM processes as processes
+FROM processes AS processes
 JOIN listening_ports AS ports
 ON processes.pid = ports.pid
 AND ports.address = '0.0.0.0';
