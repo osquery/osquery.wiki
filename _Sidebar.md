@@ -5,9 +5,22 @@
   - [Logging options]()
   - [Config file options]()
 - **Developer's Guide**
+  - [The build system]()
+  - [Formatting your code]()
+  - [Using third party code]()
+  - [Unit tests]()
+  - **Performance**
+    - [Overview]()
+    - [Testing for memory leaks]()
+    - [Creating benchmarks]()
   - [Executing queries]()
   - [Creating new tables]()
+  - [Virtual table architecture]()
   - [Registering new plugins]()
     - [Registering config plugins]()
     - [Registering logger plugins]()
   - [Using RocksDB]()
+  - [Cross-compiling Obj-C with C++]()
+  - [Reading property lists]()
+  - [Creating packages]()
+
