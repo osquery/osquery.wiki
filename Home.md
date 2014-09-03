@@ -27,7 +27,10 @@ osquery> SELECT name, pid
 +-----------+---------+
 ```
 
-These queries can be performed on an ad-hoc basis to explore operating system state or via a scheduler in order to identify known-good or known-bad states across a distributed set of hosts.
+These queries can be:
+- performed on an ad-hoc basis to explore operating system state
+- executed via a scheduler to monitor operating system state across a distributed set of hosts over time
+- launched from custom applications using APIs
 
 ## Features
 
