@@ -14,7 +14,8 @@ SQL tables are implemented via an easily extendable API. A bunch of tables alrea
 ------------------------------------------------------
 -- get the name and the pid of all processes which are 
 -- listening on all interfaces
---
+------------------------------------------------------
+
 -- using a join:
 SELECT DISTINCT name, pid
 FROM processes AS processes
@@ -31,8 +32,8 @@ IN (
   FROM listening_ports
   WHERE address = '0.0.0.0'
 );
-------------------------------------------------------
-
+```
+```sql
 ------------------------------------------------------
 -- find every launchdaemon on an OS X host which 
 --   * launches an executable when the operating 
