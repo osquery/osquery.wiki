@@ -50,31 +50,9 @@ These queries can be:
 
 ## Features
 
-Lorem ipsum dolor sit amet, labores expetendis delicatissimi ex has, epicuri sapientem no cum, ludus laboramus at mea. Civibus suscipiantur eam ne.
-
-#### Distributed host monitoring daemon
-
-Lorem ipsum dolor sit amet, labores expetendis delicatissimi ex has, epicuri sapientem no cum, ludus laboramus at mea. Civibus suscipiantur eam ne. Pro ad putant eripuit interesset, eos agam utamur facilisis id. Populo omnium his id, eripuit persecuti vix te.
-
-Eu timeam accusam eos. Et usu vidit fabellas. In graeco scribentur sit. Ad eos mundi omittam voluptatibus, an decore feugait eos, possit facilis vel ad. No congue homero ridens vel, consul vulputate cum no.
-
-Ea adipisci sapientem eum. Pri ei brute possim consectetuer, vel ne vivendum similique. Case homero persius sit cu, vim eu simul eruditi denique. Vix ei doming omittam.
-
-#### Interactive query console
-
-Lorem ipsum dolor sit amet, labores expetendis delicatissimi ex has, epicuri sapientem no cum, ludus laboramus at mea. Civibus suscipiantur eam ne. Pro ad putant eripuit interesset, eos agam utamur facilisis id. Populo omnium his id, eripuit persecuti vix te.
-
-Eu timeam accusam eos. Et usu vidit fabellas. In graeco scribentur sit. Ad eos mundi omittam voluptatibus, an decore feugait eos, possit facilis vel ad. No congue homero ridens vel, consul vulputate cum no.
-
-Ea adipisci sapientem eum. Pri ei brute possim consectetuer, vel ne vivendum similique. Case homero persius sit cu, vim eu simul eruditi denique. Vix ei doming omittam.
-
-#### Rich APIs for easily monitoring and querying operating system data
-
-Lorem ipsum dolor sit amet, labores expetendis delicatissimi ex has, epicuri sapientem no cum, ludus laboramus at mea. Civibus suscipiantur eam ne. Pro ad putant eripuit interesset, eos agam utamur facilisis id. Populo omnium his id, eripuit persecuti vix te.
-
-Eu timeam accusam eos. Et usu vidit fabellas. In graeco scribentur sit. Ad eos mundi omittam voluptatibus, an decore feugait eos, possit facilis vel ad. No congue homero ridens vel, consul vulputate cum no.
-
-Ea adipisci sapientem eum. Pri ei brute possim consectetuer, vel ne vivendum similique. Case homero persius sit cu, vim eu simul eruditi denique. Vix ei doming omittam.
+- Distributed host monitoring daemon
+- Interactive query console
+- Rich APIs for easily monitoring and querying operating system data
 
 ## Getting Started
 
