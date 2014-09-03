@@ -73,9 +73,9 @@ Ea adipisci sapientem eum. Pri ei brute possim consectetuer, vel ne vivendum sim
 
 Getting started with osquery is easy, regardless of if you'd like to extend osquery or use the pre-built, open source tools.
 
-If you're interested in installing and using osquery right now, check out the [install guide]().
+If you're interested in installing and using osquery right now, check out the install guide for [OS X]() and [Linux]().
 
-If you're interested in learning more about using osquery to provide your organization with deeper insight into your Linux and OS X assets, check out the [osquery@scale guide]().
+If you're interested in deploying osquery to provide your organization with deeper insight into your Linux and OS X hosts, check out the [deployment guide]().
 
 If you're interested in performing ad-hoc operating system analytics, DFIR, etc. then check out the [analytics guide]().
 
