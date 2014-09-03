@@ -1,9 +1,23 @@
 - [Home](https://github.com/facebook/osquery/wiki)
 - [Overview](https://github.com/facebook/osquery/wiki/Overview)
+- [Analytics Guide]()
+- [Public APIs]()
+- **Install Guide**
+  - [OS X]()
+  - [Linux]()
 - **User's Guide**
   - [Introduction]()
   - [Logging options]()
   - [Config file options]()
+- **Deployment Guide**
+  - [What you need to know about performance]()
+  - [Distributing osquery across your infrastructure]()
+  - [Scheduling queries]()
+  - [Gathering logs]()
+  - [Performing analytics on logs]()
+  - [Creating custom tables]()
+  - [Using internal logging infrastructure]()
+  - [Using internal config distribution infrastructure]()
 - **Developer's Guide**
   - **Quickstart**
     - [Executing queries]()
@@ -19,7 +33,7 @@
   - **Registering new plugins**
     - [Registering config plugins]()
     - [Registering logger plugins]()
-  - **Guides**
+  - **Examples**
     - [Reading files]()
     - [Reading property lists]()
     - [Logging and metrics collection]()
