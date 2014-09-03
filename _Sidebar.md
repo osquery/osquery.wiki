@@ -1,7 +1,5 @@
 - [Home](https://github.com/facebook/osquery/wiki)
 - [Overview](https://github.com/facebook/osquery/wiki/Overview)
-- [Analytics Guide]()
-- [Public APIs]()
 - **Install Guide**
   - [OS X]()
   - [Linux]()
@@ -9,6 +7,8 @@
   - [Introduction]()
   - [Logging options]()
   - [Config file options]()
+  - [Analytics Guide]()
+  - [Public APIs]()
 - **Deployment Guide**
   - [What you need to know about performance]()
   - [Distributing osquery across your infrastructure]()
@@ -23,7 +23,7 @@
     - [Executing queries]()
     - [Creating new tables]()
   - **Introduction**
-    - [The build system]()
+    - [Building the code]()
     - [Formatting your code]()
     - [Unit tests]()
   - **Performance**
