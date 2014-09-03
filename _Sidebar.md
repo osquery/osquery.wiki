@@ -5,22 +5,31 @@
   - [Logging options]()
   - [Config file options]()
 - **Developer's Guide**
-  - [The build system]()
-  - [Formatting your code]()
-  - [Using third party code]()
-  - [Unit tests]()
+  - **Quickstart**
+    - [Executing queries]()
+    - [Creating new tables]()
+  - **Introduction**
+    - [The build system]()
+    - [Formatting your code]()
+    - [Unit tests]()
   - **Performance**
     - [Overview]()
     - [Testing for memory leaks]()
     - [Creating benchmarks]()
-  - [Executing queries]()
-  - [Creating new tables]()
-  - [Virtual table architecture]()
-  - [Registering new plugins]()
+  - **Registering new plugins**
     - [Registering config plugins]()
     - [Registering logger plugins]()
-  - [Using RocksDB]()
-  - [Cross-compiling Obj-C with C++]()
-  - [Reading property lists]()
-  - [Creating packages]()
+  - **Guides**
+    - [Reading files]()
+    - [Reading property lists]()
+    - [Logging and metrics collection]()
+  - **Lower level details**
+    - [Virtual table architecture]()
+    - [Using RocksDB]()
+    - [Cross-compiling Obj-C with C++]()
+    - [Component registration]()
+  - **Packaging**
+    - [Creating packages]()
+    - [Using third party code]()
+    - [Bundling shared libraries]()
 
