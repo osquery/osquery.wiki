@@ -11,6 +11,8 @@ osquery exposes an operating system as a relational database which allows you to
 Consider the following SQL query:
 
 ```sql
+# get the name and the pid of all processes 
+# which are listening on all interfaces
 SELECT name, pid
 FROM processes
 WHERE pid
@@ -19,22 +21,6 @@ IN (
   FROM listening_ports
   WHERE address = '0.0.0.0'
 );
-```
-```
-osquery> SELECT name, pid
-    ...> FROM processes
-    ...> WHERE pid
-    ...> IN (
-    ...>   SELECT DISTINCT pid
-    ...>   FROM listening_ports
-    ...>   WHERE address = '0.0.0.0'
-    ...> );
-
-+-----------+---------+
-| name      | pid     |
-+-----------+---------+
-| Spotify   | 26267   |
-+-----------+---------+
 ```
 
 These queries can be:
