@@ -11,13 +11,14 @@ osquery exposes an operating system as a relational database which allows you to
 Consider the following SQL query:
 
 ```sql
- SELECT name, pid
- FROM processes
- WHERE pid
- IN (
-   SELECT DISTINCT pid
-   FROM listening_ports
-   WHERE address = '0.0.0.0'
+SELECT name, pid
+FROM processes
+WHERE pid
+IN (
+  SELECT DISTINCT pid
+  FROM listening_ports
+  WHERE address = '0.0.0.0'
+);
 ```
 ```
 osquery> SELECT name, pid
