@@ -24,7 +24,7 @@ osquery> SELECT name, pid
 | name      | pid     |
 +-----------+---------+
 | Spotify   | 26267   |
-------------+---------+
++-----------+---------+
 ```
 
 These queries can be performed on an ad-hoc basis to explore operating system state or via a scheduler in order to identify known-good or known-bad states across a distributed set of hosts.
