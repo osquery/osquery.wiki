@@ -14,7 +14,7 @@ SQL tables are implemented via an easily extendable API. A bunch of tables alrea
 -- get the name and the pid of all processes which are 
 -- listening on all interfaces
 -- using a join:
-SELECT name, pid
+SELECT DISTINCT name, pid
 FROM processes as processes
 JOIN listening_ports AS ports
 ON processes.pid = ports.pid
