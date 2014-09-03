@@ -11,38 +11,31 @@ osquery exposes an operating system as a high-performance relational database. T
 SQL tables are implemented via an easily extendable API. A bunch of tables already exist and more are constantly being written. To best understand the expressiveness that is afforded to you by osquery, consider the following SQL queries:
 
 ```sql
-------------------------------------------------------
--- get the name and the pid of all processes which are 
--- listening on all interfaces
-------------------------------------------------------
-
--- using a join:
-SELECT DISTINCT name, pid
-FROM processes AS processes
-JOIN listening_ports AS ports
-ON processes.pid = ports.pid
-AND ports.address = '0.0.0.0';
-
--- using a sub-select:
-SELECT name, pid
-FROM processes
-WHERE pid
-IN (
-  SELECT DISTINCT pid
-  FROM listening_ports
-  WHERE address = '0.0.0.0'
-);
+--------------------------------------------------------
+-- get the name, pid and attached port of all processes 
+-- which are listening on all interfaces
+--------------------------------------------------------
+SELECT DISTINCT 
+  process.name, 
+  listening.port, 
+  process.pid
+FROM processes AS process
+JOIN listening_ports AS listening
+ON process.pid = listening.pid
+WHERE listening.address = '0.0.0.0';
 ```
 ```sql
-------------------------------------------------------
+--------------------------------------------------------
 -- find every launchdaemon on an OS X host which 
 --   * launches an executable when the operating 
 --     system starts
 --   * keeps the executable running 
 -- return the name of the launchdaemon and the full 
 -- path (with arguments) of the executable to be ran.
-------------------------------------------------------
-SELECT name, program || program_arguments AS executable 
+--------------------------------------------------------
+SELECT 
+  name, 
+  program || program_arguments AS executable 
 FROM launchd 
 WHERE 
   (run_at_load = 'true' AND keep_alive = 'true') 
