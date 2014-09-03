@@ -1,6 +1,6 @@
 # Welcome to osquery
 
-osquery is a *nix based instrumentation system that makes host-based monitoring both performant and intuitive.
+osquery is an operating system instrumentation toolchain for *nix based hosts. osquery makes low-level operating system analytics and monitoring both performant and intuitive.
 
 osquery exposes an operating system as a relational database which allows you to write SQL-based queries to explore operating system data. With osquery, SQL tables represent abstract concepts such as
 
