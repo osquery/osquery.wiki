@@ -50,9 +50,13 @@ These queries can be:
 
 ## Features
 
-- Distributed host monitoring daemon
-- Interactive query console
-- Rich APIs for easily monitoring and querying operating system data
+The high-performance, low-footprint **distributed host monitoring daemon**, osqueryd, allows you to schedule queries to be executed across your infrastructure. The daemon takes care of aggregating the query results over time and generates logs which indicate state changes in your infrastructure. You can use this to maintain insight into the security, performance, configuration, etc. of an operating system. osqueryd's logging can integrate right into your internal log aggregation pipeline, regardless of your technology stack, via a robust plugin architecture. 
+
+The **interactive query console**, osqueryi, gives you a SQL interface to try out new queries and explore your operating system. With the power of a complete SQL language and dozens of useful tables built-in, osqueryi is an invaluable tool when performing incident response, diagnosing an operability problem, troubleshooting a performance issue, etc.
+
+Additionally, osquery's codebase is made up of **high-performance, modular components with clearly documented public APIs**. These components can be easily strung together to create new, interesting applications and tools. Language bindings exist for many languages, so you can continue to use the technologies that you're comfortable with.
+
+To make deploying osquery in your infrastructure as easy as possible, osquery comes with **native packages for all supported operating systems** as well as **detailed documentation on internal deployment**. There's great tooling and documentation around creating packages, so building packages for your custom osquery tools can be just as easy too.
 
 ## Getting Started
 
