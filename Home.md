@@ -11,7 +11,7 @@ osquery exposes an operating system as a relational database which allows you to
 Consider the following SQL query:
 
 ```
-osquery> SELECT namem, pid
+osquery> SELECT name, pid
     ...> FROM processes
     ...> WHERE pid
     ...> IN (
