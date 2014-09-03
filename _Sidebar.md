@@ -1,5 +1,13 @@
 - [Home](https://github.com/facebook/osquery/wiki)
 - [Overview](https://github.com/facebook/osquery/wiki/Overview)
+- **User's Guide**
+  - [Introduction]()
+  - [Logging options]()
+  - [Config file options]()
 - **Developer's Guide**
   - [Executing queries]()
-  - [Creating tables]()
+  - [Creating new tables]()
+  - [Registering new plugins]()
+    - [Registering config plugins]()
+    - [Registering logger plugins]()
+  - [Using RocksDB]()
