@@ -8,11 +8,11 @@ osquery exposes an operating system as a relational database which allows you to
 - loaded kernel modules
 - open network connections
 
-Consider the following SQL query:
+Consider the following SQL queries:
 
 ```sql
--- get the name and the pid of all processes 
--- which are listening on all interfaces
+-- get the name and the pid of all processes which are 
+-- listening on all interfaces
 SELECT name, pid
 FROM processes
 WHERE pid
@@ -21,6 +21,18 @@ IN (
   FROM listening_ports
   WHERE address = '0.0.0.0'
 );
+
+-- find every launchdaemon on an OS X host which 
+--   * launches an executable when the operating 
+--     system starts
+--   * keeps the executable running 
+-- return the name of the launchdaemon and the full 
+-- path (with arguments) of the executable to be ran.
+SELECT name, program || program_arguments AS executable 
+FROM launchd 
+WHERE run_at_load = 'true' 
+AND keep_alive = 'true' AND 
+(program != '' OR program_arguments != '');
 ```
 
 These queries can be:
