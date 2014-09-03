@@ -2,13 +2,13 @@
 
 osquery is an operating system instrumentation toolchain for *nix based hosts. osquery makes low-level operating system analytics and monitoring both performant and intuitive.
 
-osquery exposes an operating system as a relational database which allows you to write SQL-based queries to explore operating system data. With osquery, SQL tables represent abstract concepts such as
+osquery exposes an operating system as a high-performance relational database. This allows you to write SQL-based queries to explore operating system data. With osquery, SQL tables represent abstract concepts such as
 
 - running processes
 - loaded kernel modules
 - open network connections
 
-Consider the following SQL queries:
+SQL tables are implemented via an easily extendable API. A bunch of tables already exist and more are constantly being written. To best understand the expressiveness that is afforded to you by osquery, consider the following SQL queries:
 
 ```sql
 -- get the name and the pid of all processes which are 
