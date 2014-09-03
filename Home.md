@@ -30,7 +30,7 @@ osquery> SELECT name, pid
 These queries can be:
 - performed on an ad-hoc basis to explore operating system state
 - executed via a scheduler to monitor operating system state across a distributed set of hosts over time
-- launched from custom applications using APIs
+- launched from custom applications using osquery APIs
 
 ## Features
 
