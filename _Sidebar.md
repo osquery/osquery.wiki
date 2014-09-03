@@ -1,2 +1,5 @@
 - [Home](https://github.com/facebook/osquery/wiki)
 - [Overview](https://github.com/facebook/osquery/wiki/Overview)
+- Developer's Guide
+  - [Executing queries]()
+  - [Creating tables]()
