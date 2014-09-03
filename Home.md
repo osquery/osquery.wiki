@@ -11,7 +11,7 @@ osquery exposes an operating system as a relational database which allows you to
 Consider the following SQL query:
 
 ```
-osquery> SELECT path
+osquery> SELECT name
     ...> FROM processes
     ...> WHERE pid
     ...> IN (
@@ -20,12 +20,11 @@ osquery> SELECT path
     ...>   WHERE address = '0.0.0.0'
     ...> );
 
-+-----------------------------------------------------------------------------------+
-| path                                                                              |
-+-----------------------------------------------------------------------------------+
-| /Applications/Spotify.app/Contents/MacOS/Spotify                                  |
-| /Applications/Xcode.app/Contents/Developer/Library/Xcode/Tools/XcodeDeviceMonitor |
-------------------------------------------------------------------------------------+
++-----------+
+| name      |
++-----------+
+| Spotify   |
+------------+
 ```
 
 These queries can be performed on an ad-hoc basis to explore operating system state or via a scheduler in order to identify known-good or known-bad states across a distributed set of hosts.
