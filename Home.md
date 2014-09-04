@@ -10,15 +10,15 @@ For more information about the features and capabilities of the osquery toolchai
 
 Getting started with osquery is easy, regardless of if you'd like to extend osquery or use the pre-built, open source tools.
 
-If you're interested in installing and using osquery right now, check out the install guide for [OS X]() and [Linux]().
+If you're interested in installing and using osquery right now, check out the install guide for [OS X](https://github.com/facebook/osquery/wiki/install-os-x) and [Linux](https://github.com/facebook/osquery/wiki/install-linux).
 
-If you're interested in deploying osquery to provide your organization with deeper insight into your Linux and OS X hosts, check out the [deployment guide]().
+If you're interested in deploying osquery to provide your organization with deeper insight into your Linux and OS X hosts, check out the [deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide).
 
-If you're interested in performing ad-hoc operating system analytics, DFIR, etc. then check out the [analytics guide]().
+If you're interested in performing ad-hoc operating system analytics, DFIR, etc. then check out the [analytics guide](https://github.com/facebook/osquery/wiki/analytics-guide).
 
-If you're interested in extending one of the existing osquery products or improving core libraries, read the [developer's guide]().
+If you're interested in extending one of the existing osquery products or improving core libraries, read the extensive documentation which can be found on the wiki's right sidebar. You should start with "[building the code](https://github.com/facebook/osquery/wiki/building-the-code)".
 
-If you're interest in using osquery's functionality in your own tool, check out the [public API documentation]().
+If you're interest in using osquery's functionality in your own tool, check out the [public API documentation](https://github.com/facebook/osquery/wiki/public-api).
 
 ## Getting help
 
