@@ -1,10 +1,10 @@
-## How serious are you about tests?
+## Introduction
 
 For all intensive purposes, all commits to osquery should be completely unit-tested. Having tests is useful for many reasons. In addition to the subtle advantage of being able to assert program correctness, tests are often the smallest possible executable which can run a given bit of code. This makes testing new features for memory leaks much easier. Using tools like valgrind in conjunction with compiled tests, we can directly analyze the desired code with minimal outside influence. Read more about testing for memory leaks [here](https://github.com/facebook/osquery/wiki/memory-leaks).
 
 ## Writing a new test
 
-This guide is going to take you through the process of creating a new unit test in the osquery project.
+This guide is going to take you through the process of creating and building a new unit test in the osquery project.
 
 Ensure that you can properly build the code by running `make` at the root of the osquery repository. If your build fails, refer to the ["building the code"](https://github.com/facebook/osquery/wiki/building-the-code) guide.
 
