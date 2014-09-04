@@ -10,6 +10,7 @@
   - [Analytics Guide](https://github.com/facebook/osquery/wiki/analytics-guide)
   - [Public API](https://github.com/facebook/osquery/wiki/public-api)
 - **Deployment Guide**
+  - [Introduction](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
   - [What you need to know about performance](https://github.com/facebook/osquery/wiki/deployment-performance-guide)
   - [Distributing osquery across your infrastructure](osquery-distribution)
   - [Scheduling queries](https://github.com/facebook/osquery/wiki/scheduling-new-queries)
