@@ -24,7 +24,7 @@
     - [Creating new tables]()
   - **Introduction**
     - [Building the code]()
-    - [Formatting your code]()
+    - [Formatting your code](https://github.com/facebook/osquery/wiki/formatting-your-code)
     - [Unit tests]()
   - **Performance**
     - [Overview]()
