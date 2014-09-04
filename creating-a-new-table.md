@@ -119,4 +119,8 @@ In our case, we generated a struct of type `tm` which has fields such as `tm_hou
 
 If you've created a new file, then you need to make sure that CMake can build your code. Open [`osquery/tables/CMakeLists.txt`](https://github.com/facebook/osquery/blob/master/osquery/tables/CMakeLists.txt). Find the line that defines the library `osquery_tables` and add your file, `utility/time.cpp` to the sources which are compiled by that library.
 
-Return to the root of the repository and execute `make`. This will generate the appropriate code and link everything together. If everything compiled properly, launch the interactive query console by executing `./build/osquery/osqueryi` and try issuing your table a command: `SELECT * FROM time;`.
+Return to the root of the repository and execute `make`. This will generate the appropriate code and link everything together. 
+
+### Testing your table
+
+If your code compiled properly, launch the interactive query console by executing `./build/osquery/osqueryi` and try issuing your table a command: `SELECT * FROM time;`.
