@@ -23,5 +23,3 @@ If you're interest in using osquery's functionality in your own tool, check out 
 ## Getting help
 
 If you any part of osquery isn't working as expected, please create a [GitHub Issue](https://github.com/facebook/osquery/issues).
-
-You can find the osquery core team as well as users of the toolchain in #osquery on freenode. Keep up with design decisions and project communication in the [Facebook Group]().
