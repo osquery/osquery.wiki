@@ -53,7 +53,7 @@ implementation("osquery/tables/utility/time@genTime")
 
 Feel free to leave the comments out in your production spec. The function names are pretty intuitive. 
 
-As an aside, you may be thinking that the syntax used for declaring the schema of tables is very similar to Python. Well, that's because it is! The build process actually parses the spec files as if they were Python code and meta-programs necessary implementation files.
+As an aside, you may be thinking that the syntax used for declaring the schema of tables is very similar to Python. Well, that's because it is! The build process actually parses the spec files as if they were Python code and meta-programs necessary C/C++ implementation files.
 
 Although it's possible to get fancy here and try to use inheritance for Column objects, use loops in your table spec, etc. please don't.
 
