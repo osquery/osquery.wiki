@@ -10,7 +10,7 @@ Before you start working on your feature, ensure that you create your branch off
 
 ```bash
 # make sure that you're currently on master
-$ git pull
+$ git branch
   * master
     new-feature-1
 
