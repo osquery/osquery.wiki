@@ -23,6 +23,7 @@
   - **Introduction**
     - [Building the code](https://github.com/facebook/osquery/wiki/building-the-code)
     - [Formatting your code](https://github.com/facebook/osquery/wiki/formatting-your-code)
+    - [Contributing code](https://github.com/facebook/osquery/wiki/contributing-code)
     - [Unit tests](https://github.com/facebook/osquery/wiki/unit-tests)
     - [Creating a new table](https://github.com/facebook/osquery/wiki/creating-a-new-table)
   - **Performance**
