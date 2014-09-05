@@ -27,4 +27,14 @@ $ git branch
     master
 ```
 
+Now that you're on your own feature branch, do some development and, when you're done, push the new branch to origin:
+
+```bash
+$ git push -u origin new-feature-2
+```
+
+The "-u" is for "untracked". Since you just created a new branch locally, the "-u" basically tells git that you know that the branch doesn't exist remotely and that you want to create it.
+
+Every time you push from now on, on this branch, you can just do `git push`.
+
 ## You're an open source contributor
