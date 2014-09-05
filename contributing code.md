@@ -40,3 +40,5 @@ Every time you push from now on, on this branch, you can just do `git push`.
 When you're ready to have your code reviewed, create a new pull request with your new branch.
 
 ## You're an open source contributor
+
+If you don't have push access to the main osquery repo, fork the GitHub repo to your own personal account. Once you've forked the repo, see the instructions above for creating and pushing feature branches. Once you've pushed your feature branch to your personal fork, visit the official osquery repository and create a Pull Request.
