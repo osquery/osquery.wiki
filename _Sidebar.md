@@ -26,6 +26,8 @@
     - [Formatting your code](https://github.com/facebook/osquery/wiki/formatting-your-code)
     - [Unit tests](https://github.com/facebook/osquery/wiki/unit-tests)
     - [Creating a new table](https://github.com/facebook/osquery/wiki/creating-a-new-table)
+  - **Project Documents**
+    - [Current goals](https://github.com/facebook/osquery/wiki/goals)
   - **Performance**
     - [Overview](https://github.com/facebook/osquery/wiki/performance-overview)
     - [Testing for memory leaks](https://github.com/facebook/osquery/wiki/memory-leaks)
