@@ -47,7 +47,7 @@ schema([
 # is the name of the function which implements the table.
 #
 # the general pattern here is:
-#  "osquery/tables/{topic}/{table_name}@gen{tableName}"
+#  "osquery/tables/{topic}/{table_name}@gen{TableName}"
 implementation("osquery/tables/utility/time@genTime")
 ```
 
