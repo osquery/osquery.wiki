@@ -21,7 +21,7 @@ make
 Once the project is built, try running the project's unit tests:
 
 ```
-make test
+sudo make test
 ```
 
 ## Additional dependencies
