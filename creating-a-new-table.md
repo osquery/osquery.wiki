@@ -111,20 +111,28 @@ Let's go through this code example's key points.
 
 Data types like `QueryData`, `Row`, `DiffResults`, etc. are osquery's built-in data result types. They're all defined in [`osquery/database/results.h`](https://github.com/facebook/osquery/blob/master/osquery/database/results.h).
 
-`Row` is just a `typedef` for a `std::map<std::string, std::string>`. That's it. A row of data is just a mapping of strings that represent column names to strings that represent column values. Note that, currently, even if your SQL table type is an `int` and not a std::string, we need to cast the ints as strings to comply with the type definition of the `Row` object.
+`Row` is just a `typedef` for a `std::map<std::string, std::string>`. That's it. A row of data is just a mapping of strings that represent column names to strings that represent column values. Note that, currently, even if your SQL table type is an `int` and not a `std::string`, we need to cast the ints as strings to comply with the type definition of the `Row` object. They'll be casted back to `int`'s later.
 
 `QueryData` is just a `typedef` for a `std::vector<Row>`. Query data is just a list of rows. Simple enough.
 
-To populate the data that will be returned to the user at runtime, your implementation function must generate the data that you'd like to display and populate a `QueryData` with the appropriate `Rows`. Then, just return the `QueryData`. 
+To populate the data that will be returned to the user at runtime, your implementation function must generate the data that you'd like to display and populate a `QueryData` map with the appropriate `Rows`. Then, just return the `QueryData`. 
 
-In our case, we generated a struct of type `tm` which has fields such as `tm_hour`, `tm_min` and `tm_sec` which represent the current time. We can then simple create our three entires in our `Row` variable: hour, minutes and seconds. Then we push that single row into the `QueryData` variable and return it. Note that if we wanted our table to have many rows (a more common use-case), we would just push back more `Row` maps into `results`.
+In our case, we used system APIs to create a struct of type `tm` which has fields such as `tm_hour`, `tm_min` and `tm_sec` which represent the current time. We can then simply create our three entires in our `Row` variable: hour, minutes and seconds. Then we push that single row onto the `QueryData` variable and return it. Note that if we wanted our table to have many rows (a more common use-case), we would just push back more `Row` maps onto `results`.
 
 ### Building your code
 
-If you've created a new file, then you need to make sure that CMake can build your code. Open [`osquery/tables/CMakeLists.txt`](https://github.com/facebook/osquery/blob/master/osquery/tables/CMakeLists.txt). Find the line that defines the library `osquery_tables` and add your file, `utility/time.cpp` to the sources which are compiled by that library.
+If you've created a new file, then you need to make sure that CMake builds your code. Open [`osquery/tables/CMakeLists.txt`](https://github.com/facebook/osquery/blob/master/osquery/tables/CMakeLists.txt). Find the line that defines the library `osquery_tables` and add your file, `utility/time.cpp` to the sources which are compiled by that library.
 
-Return to the root of the repository and execute `make`. This will generate the appropriate code and link everything together. 
+If your table only works on OS X, find the target called `osquery_tables_darwin` and add your file to that list of sources instead. If your table only works on Linux, find the target called `osquery_tables_linux` and add your implementation file to that list of sources.
+
+Return to the root of the repository and execute `make`. This will generate the appropriate code and link everything together properly.
 
 ### Testing your table
 
 If your code compiled properly, launch the interactive query console by executing `./build/osquery/osqueryi` and try issuing your table a command: `SELECT * FROM time;`.
+
+### Getting your query ready for use in osqueryd
+
+You don't have to do anything to make your query work in the osqueryd daemon. All osquery queries work in osqueryd. It's worth noting, however, that osqueryd is a long-running process. If your new table leaks memory or uses a lot of systems resources, you will notice poor performance from osqueryd. For more information on ensuring a performant table, see the [performance overview](https://github.com/facebook/osquery/wiki/performance-overview).
+
+When in doubt, use the existing open source tables to guide your development.
