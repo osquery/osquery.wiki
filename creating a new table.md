@@ -62,7 +62,8 @@ Although it's possible to get fancy here and try to use inheritance for Column o
 You may be wondering how osquery handles cross-platform support while still allowing operating-system specific tables. The osquery build process takes care of this by only generating the relevant code based on a directory structure convention. 
 
 - Cross-platform table specs are stored in [`osquery/tables/specs/x/`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/x)
-- Mac OS X specific table specs are stored in [`osquery/tables/specs/darwin`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/darwin)
+- Mac OS X specific table specs are stored in [`osquery/tables/specs/darwin/`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/darwin)
+- Linux specific table specs are stored in [`osquery/tables/specs/linux/`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/linux)
 
 ### Creating your implementation
 
@@ -72,24 +73,27 @@ As indicated in the spec file, our implementation will be a function called `gen
 // Copyright 2004-present Facebook. All Rights Reserved.
 
 #include <ctime>
-
 #include <boost/lexical_cast.hpp>
-
 #include "osquery/database.h"
+
+using std::string;
+using boost::lexical_cast;
+using osquery::db::QueryData;
+using osquery::db::Row;
 
 namespace osquery {
 namespace tables {
 
-osquery::db::QueryData genTime() {
-  osquery::db::Row r;
-  osquery::db::QueryData results;
+QueryData genTime() {
+  Row r;
+  QueryData results;
 
   time_t _time = time(0);
   struct tm* now = localtime(&_time);
 
-  r["hour"] = boost::lexical_cast<std::string>(now->tm_hour);
-  r["minutes"] = boost::lexical_cast<std::string>(now->tm_min);
-  r["seconds"] = boost::lexical_cast<std::string>(now->tm_sec);
+  r["hour"] = lexical_cast<string>(now->tm_hour);
+  r["minutes"] = lexical_cast<string>(now->tm_min);
+  r["seconds"] = lexical_cast<string>(now->tm_sec);
 
   results.push_back(r);
   return results;
