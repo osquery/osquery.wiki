@@ -1,0 +1,1 @@
+The public headers are in [`osquery/include/osquery/`](https://github.com/facebook/osquery/tree/master/include/osquery). All public headers are documented using doxygen. To generate the documentation, run `make docs` from the root of the repository and open `doxygen/html/index.html`.
