@@ -1,8 +1,6 @@
 ```
-brew update
-brew install cmake
 make deps
-sudo make
+make
 sudo make install
 ```
 
