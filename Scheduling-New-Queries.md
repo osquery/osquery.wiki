@@ -1,4 +1,4 @@
-# Adding a new scheduled query
+## Adding a new scheduled query
 
 All scheduled queries go in osquery.conf. Assuming the table is created, an entry looks like this:
 
@@ -23,7 +23,7 @@ All scheduled queries go in osquery.conf. Assuming the table is created, an entr
 
 Intervals are in seconds.
 
-# A note on scheduled vs. ad-hoc queries
+## A note on scheduled vs. ad-hoc queries
 
 Unlike most SQL paradigms, a scheduled query on osquery does not return the full results of the query as-is. Instead, it returns the difference in the results between the last time the query was run and the current query. If there was no difference, nothing gets logged. If there was a difference, a diffResult gets logged and you can see the rows that were added and/or removed.
 
