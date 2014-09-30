@@ -2,15 +2,11 @@
 
 osqueryi is the interactive query console which comes with osquery. If you've ever used a SQL database, you're probably familiar with this kind of workflow.
 
+### Getting help
+
 There are a few non-SQL administration commands which may be useful to you as well. Note that all non-SQL commands start with the "." character. For example, to list all tables, type ".tables". To get information on other commands, type ".help". To exit the console, use ".exit". Consider the following example:
 
 ```
-$ osqueryi
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-OSQuery - being built, with love, at Facebook
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Connected to a transient in-memory database.
-Use ".open FILENAME" to reopen on a persistent database.
 osquery> .tables
   => alf
   => alf_exceptions
@@ -89,4 +85,28 @@ osquery> .exit
 $ 
 ```
 
+### Executing SQL queries
+
+Once you've opened the shell, feel free to run arbitrary SQL commands using osquery tables. All major SQL functionality is supported. For more information on SQL syntax, see the documentation on [SQL as understood by SQLite](http://www.sqlite.org/lang.html).
+
+Consider the following query:
+
+```
+osquery> SELECT DISTINCT
+    ...>   process.name,
+    ...>   listening.port,
+    ...>   process.pid
+    ...> FROM processes AS process
+    ...> JOIN listening_ports AS listening
+    ...> ON process.pid = listening.pid
+    ...> WHERE listening.address = '0.0.0.0';
+
++----------+-------+-------+
+| name     | port  | pid   |
++----------+-------+-------+
+| Spotify  | 57621 | 18666 |
+| ARDAgent | 3283  | 482   |
++----------+-------+-------+
+osquery>
+```
 ## Using osqueryd
