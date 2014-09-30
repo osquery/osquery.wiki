@@ -136,3 +136,7 @@ $ osqueryd --help
     -v                    Increase output verbosity
                             Example: -v=3
 ```
+
+For detailed information on how you should configure options like `log_dir` and `log_receiver`, check out the [logging options guide](https://github.com/facebook/osquery/wiki/logging-options).
+
+For detailed information on how you should configure options like `config_path` and `config_retriever`, check out the [config options guide](https://github.com/facebook/osquery/wiki/config-options).
