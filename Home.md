@@ -14,7 +14,7 @@ If you're interested in **installing and using osquery right now**, check out th
 
 If you're interested in **deploying osquery** to provide your organization with deeper insight into your Linux and OS X hosts, check out the [deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide).
 
-If you're interested in **performing ad-hoc operating system analytics**, DFIR, etc. then check out the [analytics guide](https://github.com/facebook/osquery/wiki/analytics-guide).
+If you're interested in **performing ad-hoc operating system analytics**, DFIR, etc. then check out the [using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi) guide.
 
 If you're interested in **extending one of the existing osquery products** or improving core libraries, read the extensive documentation which can be found on the wiki's right sidebar. You should start with "[building the code](https://github.com/facebook/osquery/wiki/building-the-code)" and "[contributing code](https://github.com/facebook/osquery/wiki/contributing-code)".
 
