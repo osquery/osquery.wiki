@@ -5,6 +5,8 @@
   - [Linux](https://github.com/facebook/osquery/wiki/install-linux)
 - **User's Guide**
   - [Introduction](https://github.com/facebook/osquery/wiki/users-introduction)
+  - [Using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi)
+  - [Using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd)
   - [Logging options](https://github.com/facebook/osquery/wiki/logging-options)
   - [Config file options](https://github.com/facebook/osquery/wiki/config-options)
   - [Analytics Guide](https://github.com/facebook/osquery/wiki/analytics-guide)
