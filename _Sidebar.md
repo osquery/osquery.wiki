@@ -7,9 +7,8 @@
   - [Introduction](https://github.com/facebook/osquery/wiki/users-introduction)
   - [Using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi)
   - [Using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd)
-  - [Logging options](https://github.com/facebook/osquery/wiki/logging-options)
-  - [Config file options](https://github.com/facebook/osquery/wiki/config-options)
-  - [Analytics Guide](https://github.com/facebook/osquery/wiki/analytics-guide)
+    - [Logging options](https://github.com/facebook/osquery/wiki/logging-options)
+    - [Config file options](https://github.com/facebook/osquery/wiki/config-options)
   - [Public API](https://github.com/facebook/osquery/wiki/public-api)
 - **Deployment Guide**
   - [Introduction](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
