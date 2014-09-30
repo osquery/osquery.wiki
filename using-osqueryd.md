@@ -28,4 +28,10 @@ For detailed information on how you should configure options like `log_dir` and 
 
 For detailed information on how you should configure options like `config_path` and `config_retriever`, check out the [config options guide](https://github.com/facebook/osquery/wiki/config-options).
 
-## What does osqueryd even do?
+## What does osqueryd do?
+
+osqueryd is a long-running host monitoring daemon. 
+
+### Scheduling queries
+
+### Event based framework
