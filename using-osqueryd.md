@@ -30,8 +30,29 @@ For detailed information on how you should configure options like `config_path` 
 
 ## What does osqueryd do?
 
-osqueryd is a long-running host monitoring daemon. 
+osquery is a low-footprint distributed host monitoring daemon which allows you to schedule queries to be executed across your entire infrastructure. The daemon takes care of aggregating the query results over time and generates logs which indicate state changes in your infrastructure. You can use this to maintain insight into the security, performance, configuration and state of your entire infrastructure. osqueryd's logging can integrate right into your internal log aggregation pipeline, regardless of your technology stack, via a robust plugin architecture.
 
 ### Scheduling queries
+
+Scheduled queries are configured via the config interface. The default here is to just read a JSON file from the local filesystem, but more options exist. If you're interested in integrating osqueryd's config system with your environment, read the [config options guide](https://github.com/facebook/osquery/wiki/logging-options).
+
+Regardless of what config retriever you use (again, the default is the "filesystem" retriever), config files will look kind of like this:
+
+```json
+{
+  "scheduledQueries": [
+    {
+      "name": "awesome",
+      "query": "SELECT col1, col2, pid FROM awesome_table;",
+      "interval": 60
+    },
+    {
+      "name": "foobar",
+      "query": "SELECT foo, bar, pid FROM foobar_table;",
+      "interval": 600
+    }
+  ]
+}
+```
 
 ### Event based framework
