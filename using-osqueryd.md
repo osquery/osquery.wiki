@@ -129,49 +129,27 @@ osqueryd's results logs are designed to be much more configurable. By default, y
 
 If you're fancy and use something like [scribe](https://github.com/facebookarchive/scribe), [flume](http://flume.apache.org/), etc. to log at scale in your environment, then you simply need to write a single function in C++ which logs an arbitrary string however you'd like it to.
 
-Consider the following example for Scribe:
+Consider the following example for logging results to the application's info log:
 
 ```cpp
 // Copyright 2004-present Facebook. All Rights Reserved.
 
 #include "osquery/logger/plugin.h"
-
-#include <algorithm>
-#include <thread>
-
-#include <gflags/gflags.h>
 #include <glog/logging.h>
-
-#include <scribe/client/ScribeClient.h>
-
-using osquery::Status;
 
 namespace osquery {
 
-DEFINE_string(
-    active_scribe_category,
-    "osquery",
-    "The path of the scribe category to be used if scribe logging is enabled.");
-
-DEFINE_bool(dev_machine, false, "Set to true if the machine is a dev machine.");
-
-class ScribeLoggerPlugin : public LoggerPlugin {
+class GLOGPlugin : public LoggerPlugin {
  public:
-  ScribeLoggerPlugin() {}
-
   Status logString(const std::string& message) {
-    std::string category = FLAGS_active_scribe_category;
-    if (FLAGS_dev_machine) {
-      category += "_dev";
-    }
-    scribe::ScribeClient::get()->put(category, message);
+    LOG(INFO) << message.
     return Status(0, "OK");
   }
 
-  virtual ~ScribeLoggerPlugin() {}
+  virtual ~GLOGPlugin() {}
 };
 
-REGISTER_LOGGER_PLUGIN("scribe",
-                       std::make_shared<osquery::ScribeLoggerPlugin>());
+REGISTER_LOGGER_PLUGIN("glog",
+                       std::make_shared<osquery::GLOGPlugin>());
 }
 ```
