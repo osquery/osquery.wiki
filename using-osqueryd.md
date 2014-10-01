@@ -34,6 +34,8 @@ osquery is a low-footprint distributed host monitoring daemon which allows you t
 
 ### Scheduling queries
 
+osqueryd works by allowing you to specify a SQL query which represents interesting information about an operating system. If the result of a scheduled query changes, you should know about it. Consider a query like `SELECT name FROM kextstat;`. On OS X, this query will return the names of all currently loaded kernel extensions. Perhaps, in your environment, that's interesting information and you'd like to know whenever that changes (ie: a new kernel extension is added or one is removed). If you schedule that query, osqueryd will tell you whenever the result set changes.
+
 Scheduled queries are configured via the config interface. The default here is to just read a JSON file from the local filesystem, but more options exist. If you're interested in integrating osqueryd's config system with your environment, read the [config options guide](https://github.com/facebook/osquery/wiki/logging-options).
 
 Regardless of what config retriever you use (again, the default is the "filesystem" retriever), config files will look kind of like this:
@@ -56,5 +58,7 @@ Regardless of what config retriever you use (again, the default is the "filesyst
 ```
 
 The above config tells osqueryd to schedule two queries: "awesome" and "foobar". Each query needs a unique name. This name is used internally to reference your query throughout the lifecycle of osqueryd. You then just need to include the text of the SQL query in the "query" field and how often you want it to execute in the "interval" field. So in the above example, "awesome" runs every minute and "foobar" runs every ten minutes.
+
+The daemon takes care of taking each scheduled query and running the SQL at an interval that you define. The results of your query are cached on disk via [RocksDB](http://rocksdb.org/). The first run of the query will find no results in RocksDB, so it will log the entire result set. Every time that the query gets executed after the first execution, only changes will be logged.
 
 ### Event based framework
