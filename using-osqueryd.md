@@ -132,8 +132,6 @@ If you're fancy and use something like [scribe](https://github.com/facebookarchi
 Consider the following example for logging results to the application's info log:
 
 ```cpp
-// Copyright 2004-present Facebook. All Rights Reserved.
-
 #include "osquery/logger/plugin.h"
 #include <glog/logging.h>
 
@@ -149,7 +147,8 @@ class GLOGPlugin : public LoggerPlugin {
   virtual ~GLOGPlugin() {}
 };
 
-REGISTER_LOGGER_PLUGIN("glog",
-                       std::make_shared<osquery::GLOGPlugin>());
+REGISTER_LOGGER_PLUGIN("glog", std::make_shared<osquery::GLOGPlugin>());
 }
 ```
+
+That's it. You're just implementing `logString`. Once you add a logger plugin, it's automatically built into the available options for `--log_receiver`. This is done by the call to `REGISTER_LOGGER_PLUGIN`. Registering a logger plugin is all you need to do to get your logger plugin working. No need to edit any source files other that your own!
