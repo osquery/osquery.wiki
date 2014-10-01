@@ -43,13 +43,8 @@ The above code is very simple. If you're unfamiliar with the syntax/concepts of 
 Whatever component of osquery you're working on has it's own `CMakeLists.txt` file. For example, the `tables` component has it's own `CMakeLists.txt` file at `osquery/tables/CMakeLists.txt`. The file that we're going to be modifying today is `osquery/examples/CMakeLists.txt`. Edit that file to include the following contents:
 
 ```CMake
-ADD_EXECUTABLE(example_test example_test.cpp)
-TARGET_LINK_LIBRARIES(example_test gtest)
-SET_TARGET_PROPERTIES(example_test PROPERTIES COMPILE_FLAGS "-std=c++11 -stdlib=libc++")
-ADD_TEST(example_test example_test)
+ADD_OSQUERY_TEST(example_test example_test.cpp)
 ```
-
-As far as CMake is concerned, your test is just another binary that it has to compile. Because of that, building a test is the same as building a binary with CMake. 
 
 After you specify the test sources, add whatever libraries you have to link against and properly set the compiler flags, make sure you call `ADD_TEST` with your unit test. This registers it with CTest (CMake's test runner).
 
