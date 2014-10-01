@@ -55,4 +55,6 @@ Regardless of what config retriever you use (again, the default is the "filesyst
 }
 ```
 
+The above config tells osqueryd to schedule two queries: "awesome" and "foobar". Each query needs a unique name. This name is used internally to reference your query throughout the lifecycle of osqueryd. You then just need to include the text of the SQL query in the "query" field and how often you want it to execute in the "interval" field. So in the above example, "awesome" runs every minute and "foobar" runs every ten minutes.
+
 ### Event based framework
