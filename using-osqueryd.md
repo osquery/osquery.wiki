@@ -63,6 +63,41 @@ The above config tells osqueryd to schedule two queries: "awesome" and "foobar".
 
 The daemon takes care of taking each scheduled query and running the SQL at an interval that you define. The results of your query are cached on disk via [RocksDB](http://rocksdb.org/). The first run of the query will find no existing results in RocksDB, so it will log the entire result set. Every time that the query gets executed after the first execution, only changes will be logged.
 
+### Configuring where osqueryd gets your config
+
+You may distribute configurations in your environment differently than how Facebook distributes configurations. To support many environments, the way that osqueryd goes about retrieving configurations is completely pluggable and configurable.
+
+By default, osqueryd will look for a JSON file on disk. If you distribute configurations via something like [Zookeeper](http://zookeeper.apache.org/), [etcd](https://github.com/coreos/etcd), etc. then you simply need to write a single function in C++ which somehow acquires a string of JSON.
+
+Consider the following example, which retrieves config data from some arbitrary internal API:
+
+```cpp
+#include "osquery/config/plugin.h"
+
+#include <glog/logging.h>
+
+#include "internal/config.h"
+
+namespace osquery {
+
+class InternalConfigPlugin : public ConfigPlugin {
+ public:
+  std::pair<osquery::Status, std::string> genConfig() {
+    internal::ConfigeApi api;
+    std::string content;
+    api.getConfig("osquery/osquery", &content);
+    return std::make_pair(Status(0, "OK"), content);
+  }
+
+  virtual ~InternalConfigPlugin() {}
+};
+
+REGISTER_CONFIG_PLUGIN("internal", std::make_shared<osquery::InternalConfigPlugin>());
+}
+```
+
+That's it. You're just implementing `genCOnfig`. Once you add a config plugin, it's automatically built into the available options for `--config_retriever`. This is done by the call to `REGISTER_CONFIG_PLUGIN`. Registering a config plugin is all you need to do to get your config plugin working. No need to edit any source files other that your own!
+
 ## Where do the logs go?
 
 By default, running `osqueryd --help` will tell you the default locations of logs. This is traditionally `/var/log/osquery/`, but this is subject to change. There are two sets of logs that get stored in this directory:
