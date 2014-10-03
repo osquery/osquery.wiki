@@ -172,7 +172,7 @@ namespace osquery {
 class GlogPlugin : public LoggerPlugin {
  public:
   Status logString(const std::string& message) {
-    LOG(INFO) << message.
+    LOG(INFO) << message;
     return Status(0, "OK");
   }
 
