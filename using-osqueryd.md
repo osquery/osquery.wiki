@@ -73,9 +73,6 @@ Consider the following example, which retrieves config data from some arbitrary 
 
 ```cpp
 #include "osquery/config/plugin.h"
-
-#include <glog/logging.h>
-
 #include "internal/config.h"
 
 namespace osquery {
