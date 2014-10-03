@@ -93,7 +93,7 @@ REGISTER_CONFIG_PLUGIN("internal", std::make_shared<osquery::InternalConfigPlugi
 }
 ```
 
-That's it. You're just implementing `genCOnfig`. Once you add a config plugin, it's automatically built into the available options for `--config_retriever`. This is done by the call to `REGISTER_CONFIG_PLUGIN`. Registering a config plugin is all you need to do to get your config plugin working. No need to edit any source files other that your own!
+That's it. You're just implementing `genConfig`. Once you add a config plugin, it's automatically built into the available options for `--config_retriever`. This is done by the call to `REGISTER_CONFIG_PLUGIN`. Registering a config plugin is all you need to do to get your config plugin working. No need to edit any source files other that your own!
 
 ## Where do the logs go?
 
