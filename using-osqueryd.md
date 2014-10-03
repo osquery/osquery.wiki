@@ -169,17 +169,17 @@ Consider the following example for logging results to the application's info log
 
 namespace osquery {
 
-class GLOGPlugin : public LoggerPlugin {
+class GlogPlugin : public LoggerPlugin {
  public:
   Status logString(const std::string& message) {
     LOG(INFO) << message.
     return Status(0, "OK");
   }
 
-  virtual ~GLOGPlugin() {}
+  virtual ~GlogPlugin() {}
 };
 
-REGISTER_LOGGER_PLUGIN("glog", std::make_shared<osquery::GLOGPlugin>());
+REGISTER_LOGGER_PLUGIN("glog", std::make_shared<osquery::GlogPlugin>());
 }
 ```
 
