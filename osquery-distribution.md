@@ -14,7 +14,7 @@ First, you should have the build working. For documentation on how to build osqu
 
 As described in the [internal deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide), you should have spent some time [using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi) and getting familiar with the SQL tables. Once you've identified a set of SQL queries which you'd like to schedule across your infrastructure and created the appropriate osquery config file, the process to package a deployment is easy.
 
-Once you've built the code, run the following command from the root of the osquery repository:
+Once you've [built the code](https://github.com/facebook/osquery/wiki/building-the-code), run the following command from the root of the osquery repository:
 
 ```
 $ ./tools/make_osx_package.sh -c ~/path/to/my/osquery.conf
