@@ -15,13 +15,13 @@ The complete installation/build steps are as follows:
 git clone git@github.com:facebook/osquery.git
 cd osquery
 make deps
-sudo make
+make
 ```
 
 Once the project is built, try running the project's unit tests:
 
 ```
-sudo make test
+make test
 ```
 
 ### A note on automatic developer environment creation
