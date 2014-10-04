@@ -56,3 +56,7 @@ $ ./tools/make_osx_package.sh -c ~/Desktop/osquery.conf
 ```
 
 As the output indicates, the completely distributable package is available at `~/git/osquery/osqueryd.pkg`. Load that package into your favorite OS X package distribution system ([JAMF](http://www.jamfsoftware.com/), [Chef](https://www.getchef.com/chef/), etc) and your clients will be running osqueryd after they install the package.
+
+### Additional customization
+
+The `make_osx_package.sh` tool is relatively straightforward. If you want to modify the command-line arguments used to start osquery, simply modify the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) before you run the script.
