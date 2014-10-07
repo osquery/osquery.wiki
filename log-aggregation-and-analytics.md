@@ -3,6 +3,45 @@ osquery is designed to work with any environment's existing data infrastructure.
 - [Using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd)
 - [Using internal logging infrastructure](https://github.com/facebook/osquery/wiki/registering-logger-plugins)
 
+In short, the act of forwarding logs and analyzing logs is mostly left as an exercise for the reader. This page offers advice and some options for you to consider, but at the end of the day, you know your infrastructure best and you should make your decisions based on that knowledge.
+
 ## Aggregating logs
 
-When it comes to aggregating the logs that osqueryd generates, you have several options. If you
+When it comes to aggregating the logs that osqueryd generates, you have several options. If you use the filesystem logger plugin (which is the default), then you're responsible for shipping the logs off somewhere. There are many open source and commercial products which excel in this area. This section will explore a few of those options.
+
+### Logstash
+
+There are many ways to forward logs to [Logstash](http://logstash.net/). Some of the more notable options include:
+
+- [Woodchuck](https://github.com/danryan/woodchuck)
+- [Beaver](https://github.com/josegonzalez/python-beaver)
+
+### Splunk
+
+If you use Splunk, you're probably already familiar with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder). If you have an existing Splunk deployment in your organization, then this is the product for you.
+
+### Fluentd
+
+[Fluentd](http://www.fluentd.org/) is an open source data collector and log forwarder. It's very extensible and many people swear by it.
+
+### Rsyslog
+
+[rsyslog](http://www.rsyslog.com/) is a tried and testing unix log forwarding service. If you're deploying osqueryd in a production linux environment where you don't have to worry about lossy network connections, this may be your best option.
+
+## Analyzing logs
+
+The way in which you analyze logs is very dependent on how you're aggregating logs. At the end of the day, osquery produces results logs in JSON format, so the logs are very easy to analyze on most modern backend log aggregation platforms.
+
+### Logstash
+
+If you're forwarding logs with [woodchuck](https://github.com/danryan/woodchuck), then you'd probably want to perform your analytics using the [Kibana](http://www.elasticsearch.org/overview/kibana/) backend.
+
+### Splunk
+
+If you're forwarding logs with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder), then you're most likely going to be doing all of your analytics in Splunk.
+
+### Rsyslog, Fluentd, Scribe, etc
+
+If you're using a log forwarder which has less requirements on how data is stored (ie: Splunk Forwarders require the use of Splunk, etc), then you have many options on how you can interact with osqueryd data. It is recommended that you use whatever log analytics platform that you're comfortable with. 
+
+Many people are very comfortable with [Logstash](http://logstash.net/). If you already have an existing Logstash/Elasticsearch deployment, that is a great option to exercise. If your organization uses a different backend log management solution, osquery should tie into that with minimal effort.
