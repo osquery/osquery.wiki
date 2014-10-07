@@ -6,6 +6,8 @@ There are two possible scenarios which you may find yourself wondering how to go
 
 ### You have push access to the osquery repository
 
+Most importantly, **don't push to master.**
+
 If you're a member of the core team at Facebook or you, in some other way, have acquired push access to https://github.com/facebook/osquery, then feel free to do your development on feature branches.
 
 Before you start working on your feature, ensure that you create your branch off of a fully-updated master.
