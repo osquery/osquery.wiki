@@ -1,21 +1,6 @@
 [`include/osquery/filesystem.h`](https://github.com/facebook/osquery/blob/master/include/osquery/filesystem.h) contains various utilities for accessing the filesystem.
 
-Consider the following example for reading a file from the filesystem (without error checking):
-
-```cpp
-#include <iostream>
-#include <string>
-#include "osquery/filesystem.h"
-
-int main(int argc, char* argv[]) {
-  std::string content;
-  osquery::readFile("/foo/bar.txt", content);
-  std::cout << "Contents of " << kPath << ":\n" << content;
-  return 0;
-}
-```
-
-Consider the same example, with error checking:
+Consider the following example for reading a file from the filesystem:
 
 ```cpp
 #include <iostream>
@@ -40,6 +25,21 @@ int main(int argc, char* argv[]) {
     std::cerr << "Error checking if the path exists: " << s.toString();
     return s.code();
   }
+  return 0;
+}
+```
+
+In order to internalize the main API, consider the same example without error checking:
+
+```cpp
+#include <iostream>
+#include <string>
+#include "osquery/filesystem.h"
+
+int main(int argc, char* argv[]) {
+  std::string content;
+  osquery::readFile("/foo/bar.txt", content);
+  std::cout << "Contents of " << kPath << ":\n" << content;
   return 0;
 }
 ```
