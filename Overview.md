@@ -1,4 +1,4 @@
-# osquery overview
+## Introduction
 
 osquery is an operating system instrumentation toolchain for *nix based hosts. osquery makes low-level operating system analytics and monitoring both performant and intuitive.
 
