@@ -6,14 +6,13 @@ Consider the following example for reading a file from the filesystem:
 #include <iostream>
 #include <string>
 #include "osquery/filesystem.h"
-using std::string;
 
-const string kPath = "/foo/bar.txt"
+const std::string kPath = "/foo/bar.txt"
 
 int main(int argc, char* argv[]) {
   auto s = osquery::pathExists(kPath);
   if (s.ok()) {
-    string content;
+    std::string content;
     s = osquery::readFile(kPath, content);
     if (s.ok()) {
       std::cout << "Contents of " << kPath << ":\n";
