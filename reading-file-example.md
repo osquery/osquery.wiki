@@ -22,8 +22,8 @@ int main(int argc, char* argv[]) {
       return s.code();
     }
   } else {
-    std::cerr << "Error checking if the path exists: " << s.toString();
-    return s.code();
+    std::cerr << "The path doesn't exist\n";
+    return 1;
   }
   return 0;
 }
