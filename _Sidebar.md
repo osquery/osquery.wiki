@@ -43,5 +43,3 @@
   - **Packaging**
     - [Creating packages](https://github.com/facebook/osquery/wiki/creating-packages)
     - [Using third party code](https://github.com/facebook/osquery/wiki/third-party-code)
-    - [Bundling shared libraries](https://github.com/facebook/osquery/wiki/bundling-shared-libraries)
-
