@@ -43,12 +43,12 @@ schema([
 # osquery codebase your table is implemented. the string
 # that you pass to this function is made up of two bits
 # which are separated by an @ symbol. the first bit is
-# the path of the implementation file and the second bit
+# the name of the implementation file and the second bit
 # is the name of the function which implements the table.
 #
 # the general pattern here is:
-#  "osquery/tables/{topic}/{table_name}@gen{TableName}"
-implementation("osquery/tables/utility/time@genTime")
+#  "{table_name}@gen{TableName}"
+implementation("time@genTime")
 ```
 
 Feel free to leave the comments out in your production spec. The function names are pretty intuitive. 
