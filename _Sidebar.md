@@ -22,6 +22,7 @@
     - [Formatting your code](https://github.com/facebook/osquery/wiki/formatting-your-code)
     - [Unit tests](https://github.com/facebook/osquery/wiki/unit-tests)
     - [Creating a new table](https://github.com/facebook/osquery/wiki/creating-a-new-table)
+    - [OS Event Publish Subscribe Framework](https://github.com/facebook/osquery/wiki/pub-sub-framework)
   - **Project Documents**
     - [Current goals](https://github.com/facebook/osquery/wiki/goals)
   - **Performance**
