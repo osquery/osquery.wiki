@@ -16,7 +16,7 @@ Once you've logged in the vagrant box, note that the code is located at `/vagran
 ```
 sudo su
 cd /vagrant
-./build/provision.sh
+./tools/provision.sh
 make
 make package
 ```
