@@ -39,5 +39,6 @@
     - [Using RocksDB](https://github.com/facebook/osquery/wiki/using-rocksdb)
     - [Cross-compiling Obj-C with C++](https://github.com/facebook/osquery/wiki/objc-cxx-cross-compiling)
     - [Component registration](https://github.com/facebook/osquery/wiki/component-registration)
+    - [Add/Use arguments](https://github.com/facebook/osquery/wiki/options-arguments)
   - **Packaging**
     - [Using third party code](https://github.com/facebook/osquery/wiki/third-party-code)
