@@ -70,6 +70,8 @@ output {
 
 This will send the json formatted logs from the osquery results log, to an elasticsearch instance listening on 127.0.0.1. This can be an ES node at any endpoint address.
 
+LogStash can be configured to use any of the output plugins available [here](http://logstash.net/docs/1.4.2/).
+
 
 
 ### Splunk
