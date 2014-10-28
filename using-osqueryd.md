@@ -14,11 +14,13 @@ osqueryd allows you to schedule queries for execution across your infrastructure
 
 This query documents changes to an OSX host's kernel extensions, with a refresh interval of 10 seconds.
 
-### Adding new queries to the config
+### Adding new queries
 
-Scheduled queries are configured via the config interface. The default here is to just read a JSON file from the local filesystem, but more options exist. If you're interested in integrating osqueryd's config system with your environment, read the [config options guide](https://github.com/facebook/osquery/wiki/logging-options).
+Scheduled queries are configured via the config interface.
 
-Regardless of what config retriever you use (again, the default is the "filesystem" retriever), config files will look kind of like this:
+By default, queries are read from a local JSON file, but more options exist. If you're interested in using your existing configuration management system with osqueryd, read the [config options guide](https://github.com/facebook/osquery/wiki/logging-options).
+
+Here is an example config:
 
 ```json
 {
