@@ -27,4 +27,4 @@ make
 make package
 ```
 
-You can now distribute and install the package
+You can now distribute and install the package across your infrastructure
