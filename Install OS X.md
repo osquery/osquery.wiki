@@ -1,6 +1,6 @@
-# Single host
+# Installation
 
- To install osquery on a single host, clone the repo and run the following:
+Clone the repo and run the following:
 
 ```
 make deps
@@ -10,4 +10,6 @@ sudo make install
 
 Once the project is open sourced, we plan to get osquery into Homebrew so the community can run `brew install osquery`, `brew update`, and `brew upgrade osquery`.
 
-# Multiple hosts (deployment)
+# Deployment
+
+To deploy osquery on your OSX machines, see [osquery-distribution](https://github.com/facebook/osquery/wiki/osquery-distribution)
