@@ -1,3 +1,5 @@
-The public headers are in [`osquery/include/osquery/`](https://github.com/facebook/osquery/tree/master/include/osquery). All public headers are documented using doxygen. If you're comfortable reading well-documented header files, feel free to use the source code as documentation. 
+Public headers can be found in [`osquery/include/osquery/`](https://github.com/facebook/osquery/tree/master/include/osquery).
 
-To generate the web-based documentation, run `make docs` from the root of the repository and open `doxygen/html/index.html`. Note that you'll need to have doxygen installed to generate the documentation. If you're on OS X, use homebrew to install doxygen: `brew install doxygen`
+Public headers are documented via doxygen.
+
+To generate web-based documentation, you'll need to install doxygen, run `make docs` from the repository root, and open `doxygen/html/index.html`. 
