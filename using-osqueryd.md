@@ -1,4 +1,6 @@
-osqueryd is the host monitoring daemon which is included with osquery. Running `osqueryd --help` will surface some interesting configurable options. As of October 1, 2014, the configurable options are as follows:
+osqueryd is the host monitoring daemon which is included with osquery.
+
+### Overview
 
 ```
 $ osqueryd --help
