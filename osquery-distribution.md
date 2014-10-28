@@ -1,3 +1,11 @@
+# Important note
+
+Prior to distributing osquery to your infrastructure, please:
+
+* Verify you have a [working build](https://github.com/facebook/osquery/wiki/building-the-code)
+* Verify you understand your [configuration options](https://github.com/facebook/osquery/wiki/using-osqueryd)
+* Verify you have a good understanding of [osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi) and the commands and tables available to you
+
 # Linux
 
 Build a a package by following the instructions [here](https://github.com/facebook/osquery/wiki/install-linux)
@@ -14,23 +22,19 @@ A high-level overview:
 
 ### Creating a package for your organization
 
-First, verify you have a working build. For documentation on how to build osquery, see the [building the code](https://github.com/facebook/osquery/wiki/building-the-code) guide. Next, you should understand how to create an osqueryd config file. To understand more about configurable options that you can take advantage of, it's worth reading through the [using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd) guide.
-
-As described in the [internal deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide), you should have spent some time [using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi) and getting familiar with the SQL tables.
-
 Once you've [built the code](https://github.com/facebook/osquery/wiki/building-the-code), run the following command from the root of the osquery repository:
 
 ```
 $ ./tools/make_osx_package.sh -c ~/path/to/my/osquery.conf
 ```
 
-This tool will recursively identify the specific versions of all homebrew dependencies that you used to compile osquery. The dependencies will then get packaged up into an OS X pkg installer, along with a few other things:
+This tool will recursively identify the specific versions of homebrew dependencies you used to compile osquery. The dependencies will be packaged into an OS X pkg installer, along with:
 
-- the osquery binaries (osqueryi and osqueryd)
-- a [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) which will keep osqueryd running
-- the osqueryd config file that you specified via the command line
+- the osqueryi and osqueryd binaries
+- the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) that is responsible for osqueryd
+- the osqueryd config file that was specified via the command line
 
-`make_osx_package.sh` uses the homebrew tools on your system to create an exact replica of your installed packages. This way, if you distribute Boost 1.56.0 (and other common C++ libraries) to your entire organization as apart of osquery, one of the following will be true:
+`make_osx_package.sh` uses homebrew on your system to create an exact replica of your installed packages. This way, if you distribute Boost 1.56.0 (and other common C++ libraries) to your entire organization as apart of osquery, one of the following will be true:
 
 - **The user doesn't write C++ on their laptop:** these users should take no notice that you've installed the libraries.
 - **The user is a Homebrew user and a C++ developer:** you installed a new version of the "boost" package for them and set it as default. These files will seamlessly work with the user's existing brew environment.
