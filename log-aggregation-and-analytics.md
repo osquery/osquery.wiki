@@ -69,7 +69,7 @@ If you use Splunk, you're probably already familiar with the [Splunk Universal F
 
 The way in which you analyze logs is very dependent on how you're aggregating logs. At the end of the day, osquery produces results logs in JSON format, so the logs are very easy to analyze on most modern backend log aggregation platforms.
 
-### Logstash
+### Kibana
 
 If you're forwarding logs with [LogStash](http://www.elasticsearch.org/overview/logstash/) to [ElasticSearch](http://www.elasticsearch.org/overview/elasticsearch/), then you'd probably want to perform your analytics using [Kibana] (http://www.elasticsearch.org/overview/kibana/).
 
