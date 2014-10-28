@@ -18,7 +18,7 @@ This query documents changes to an OSX host's kernel extensions, with a refresh 
 
 Scheduled queries are configured via the config interface.
 
-By default, queries are read from a local JSON file, but more options exist. If you're interested in using your existing configuration management system with osqueryd, read the [config options guide](https://github.com/facebook/osquery/wiki/logging-options).
+By default, queries are read from a local JSON file, but more options exist. If you're interested in using your existing configuration management system with osqueryd, read the [registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins) guide.
 
 Here is an example config:
 
@@ -39,13 +39,13 @@ Here is an example config:
 }
 ```
 
-The above config tells osqueryd to schedule two queries: "awesome" and "foobar". Each query needs a unique name. This name is used internally to reference your query throughout the lifecycle of osqueryd. You then just need to include the text of the SQL query in the "query" field and how often you want it to execute in the "interval" field. So in the above example, "awesome" runs every minute and "foobar" runs every ten minutes.
+This config tells osqueryd to schedule two queries: "awesome" and "foobar".
+* the "name" must be unique
+* the "interval" specifies query frequency, in seconds
 
-The daemon takes care of taking each scheduled query and running the SQL at an interval that you define. The results of your query are cached on disk via [RocksDB](http://rocksdb.org/). The first run of the query will find no existing results in RocksDB, so it will log the entire result set. Every time that the query gets executed after the first execution, only changes will be logged.
+The daemon will then execute these queries at the defined intervals.
 
-### Configuring where osqueryd gets your config
-
-You may distribute configurations in your environment differently than how Facebook distributes configurations. To support many environments, the way that osqueryd goes about retrieving configurations is completely pluggable and configurable. If you're interested in customizing the way that osquery acquires it's config, read the [registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins) guide.
+The results of your query are cached on disk via [RocksDB](http://rocksdb.org/). On first query run, all of the results are stored in RocksDB. On subsequent runs, only result-set changes are logged to RocksDB.
 
 ## Where do the logs go?
 
