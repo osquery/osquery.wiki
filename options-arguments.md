@@ -20,7 +20,7 @@ Use the following wrapper:
 DEFINE_osquery_flag(bool, you_are_awesome, true, "Ground truth for awesome.");
 ```
 
-If you are declaring a flag before defining it, there is no changed needed. Use `DECLARE_bool(you_are_awesome);` like normal. There is no change for accessing the flag either. Use `if (FLAG_you_are_awesome)` like normal.
+If you are declaring a flag before defining it, no change is needed. Use `DECLARE_bool(you_are_awesome);` like normal. There is no change for accessing the flag either. Use `if (FLAG_you_are_awesome)` like normal.
 
 This will allow osquery callers to show pretty displays when `-h, --help` is used.
 
