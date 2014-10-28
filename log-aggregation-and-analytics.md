@@ -38,6 +38,40 @@ The way in which you analyze logs is very dependent on how you're aggregating lo
 
 If you're forwarding logs with [woodchuck](https://github.com/danryan/woodchuck), then you'd probably want to perform your analytics using the [Kibana](http://www.elasticsearch.org/overview/kibana/) backend.
 
+An example Logstash config may look like this:
+
+```
+
+input {
+  file {
+    path => "/var/log/osqueryosqueryd.results.log"
+    type => "osquery_json"
+    codec => "json"
+  }
+}
+
+filter {
+   if [type] == "osquery_json" {
+      date {
+        match => [ "unixTime", "UNIX" ]
+      }
+   }
+}
+
+output {
+  stdout {}
+  elasticsearch_http {
+     host=> "127.0.0.1"
+     port=> 9200
+   }
+}
+
+```
+
+This will send the json formatted logs from the osquery results log, to an elasticsearch instance listening on 127.0.0.1.
+
+
+
 ### Splunk
 
 If you're forwarding logs with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder), then you're most likely going to be doing all of your analytics in Splunk.
