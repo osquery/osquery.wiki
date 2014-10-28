@@ -108,7 +108,7 @@ If you're forwarding logs with the [Splunk Universal Forwarder](http://docs.splu
 
 Splunk will automatically extract the relevant fields for analytics, as shown below:
 
-![](http://imgur.com/tWCPx51)
+![](http://i.imgur.com/tWCPx51.png)
 
 ### Rsyslog, Fluentd, Scribe, etc
 
