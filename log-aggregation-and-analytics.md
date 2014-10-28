@@ -13,31 +13,13 @@ When it comes to aggregating the logs that osqueryd generates, you have several 
 
 ### Logstash
 
-One of the more popular methods of forwarding logs is with [LogStash](http://www.elasticsearch.org/overview/logstash/).
+[LogStash](http://www.elasticsearch.org/overview/logstash/) is an open source tool enabling you to collect, parse, index and forward logs.
 
-Logstash enables you to ingest osquery logs with its standard input plugin and then configure any of the extensive list of [outputs plugins](http://logstash.net/docs/1.4.2/).
+Logstash enables you to ingest osquery logs with its [file](http://logstash.net/docs/1.4.2/inputs/file) input plugin and then send the data to an aggregator via its extensive list of [output plugins](http://logstash.net/docs/1.4.2/).
 
-### Splunk
+A common datastore for logstash logs is [ElasticSearch](http://www.elasticsearch.org/overview/elasticsearch/).
 
-If you use Splunk, you're probably already familiar with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder). If you have an existing Splunk deployment in your organization, then this is the product for you.
-
-### Fluentd
-
-[Fluentd](http://www.fluentd.org/) is an open source data collector and log forwarder. It's very extensible and many people swear by it.
-
-### Rsyslog
-
-[rsyslog](http://www.rsyslog.com/) is a tried and testing unix log forwarding service. If you're deploying osqueryd in a production linux environment where you don't have to worry about lossy network connections, this may be your best option.
-
-## Analyzing logs
-
-The way in which you analyze logs is very dependent on how you're aggregating logs. At the end of the day, osquery produces results logs in JSON format, so the logs are very easy to analyze on most modern backend log aggregation platforms.
-
-### Logstash
-
-If you're forwarding logs with [LogStash](http://www.elasticsearch.org/overview/logstash/), then you'd probably want to perform your analytics using [Kibana] (http://www.elasticsearch.org/overview/kibana/).
-
-An example Logstash config may look like this:
+An example Logstash to ElasticSearch config may look like this:
 
 ```
 
@@ -67,9 +49,36 @@ output {
 
 ```
 
-This will send the json formatted logs from the osquery results log, to an elasticsearch instance listening on 127.0.0.1. This can be an ES node at any endpoint address.
+This will send the json formatted logs from the results log to an elasticsearch instance listening on 127.0.0.1. 
 
-LogStash can be configured to use any of the output plugins available [here](http://logstash.net/docs/1.4.2/).
+This can of course be an ES node at any endpoint address.
+
+### Splunk
+
+If you use Splunk, you're probably already familiar with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder). If you have an existing Splunk deployment in your organization, then this is the product for you.
+
+### Fluentd
+
+[Fluentd](http://www.fluentd.org/) is an open source data collector and log forwarder. It's very extensible and many people swear by it.
+
+### Rsyslog
+
+[rsyslog](http://www.rsyslog.com/) is a tried and testing unix log forwarding service. If you're deploying osqueryd in a production linux environment where you don't have to worry about lossy network connections, this may be your best option.
+
+## Analyzing logs
+
+The way in which you analyze logs is very dependent on how you're aggregating logs. At the end of the day, osquery produces results logs in JSON format, so the logs are very easy to analyze on most modern backend log aggregation platforms.
+
+### Logstash
+
+If you're forwarding logs with [LogStash](http://www.elasticsearch.org/overview/logstash/) to [ElasticSearch](http://www.elasticsearch.org/overview/elasticsearch/), then you'd probably want to perform your analytics using [Kibana] (http://www.elasticsearch.org/overview/kibana/).
+
+Logstash will index logs into ElasticSearch using a default index format of logstash-YYYY-MM-DD.
+
+Kibana has an automatic dashboard for these logs and automatically field-extracts all log lines making them available for search.
+
+An example Kibana log line:
+
 
 
 
