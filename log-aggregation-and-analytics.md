@@ -79,7 +79,7 @@ Kibana has an automatic dashboard for these logs and automatically field-extract
 
 An example Kibana log line:
 
-
+![](http://i.imgur.com/thivGYc.png)
 
 
 ### Splunk
