@@ -6,8 +6,6 @@ You can now distribute and install the package across your infrastructure
 
 # OSX
 
-It's a bit more complex.
-
 A high-level overview:
 
 - leverage homebrew to install all build dependencies
@@ -18,7 +16,7 @@ A high-level overview:
 
 First, verify you have a working build. For documentation on how to build osquery, see the [building the code](https://github.com/facebook/osquery/wiki/building-the-code) guide. Next, you should understand how to create an osqueryd config file. To understand more about configurable options that you can take advantage of, it's worth reading through the [using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd) guide.
 
-As described in the [internal deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide), you should have spent some time [using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi) and getting familiar with the SQL tables. Once you've identified a set of SQL queries which you'd like to schedule across your infrastructure and created the appropriate osquery config file, the process to package a deployment is easy.
+As described in the [internal deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide), you should have spent some time [using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi) and getting familiar with the SQL tables.
 
 Once you've [built the code](https://github.com/facebook/osquery/wiki/building-the-code), run the following command from the root of the osquery repository:
 
