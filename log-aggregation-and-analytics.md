@@ -36,7 +36,7 @@ The way in which you analyze logs is very dependent on how you're aggregating lo
 
 ### Logstash
 
-If you're forwarding logs with [woodchuck](https://github.com/danryan/woodchuck), then you'd probably want to perform your analytics using the [Kibana](http://www.elasticsearch.org/overview/kibana/) backend.
+If you're forwarding logs with [LogStash](http://www.elasticsearch.org/overview/logstash/), then you'd probably want to perform your analytics using [Kibana] (http://www.elasticsearch.org/overview/kibana/).
 
 An example Logstash config may look like this:
 
@@ -68,7 +68,7 @@ output {
 
 ```
 
-This will send the json formatted logs from the osquery results log, to an elasticsearch instance listening on 127.0.0.1.
+This will send the json formatted logs from the osquery results log, to an elasticsearch instance listening on 127.0.0.1. This can be an ES node at any endpoint address.
 
 
 
