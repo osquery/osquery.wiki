@@ -57,6 +57,26 @@ This can of course be an ES node at any endpoint address.
 
 If you use Splunk, you're probably already familiar with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder). If you have an existing Splunk deployment in your organization, then this is the product for you.
 
+An example Splunk forwarder config may look as follows:
+
+```
+[monitor:///var/log/osquery/osqueryd.results.log]
+index = main
+sourcetype = osquery_results
+
+[monitor:///var/log/osquery/osqueryd.*INFO*]
+index = main
+sourcetype = osquery_info
+
+[monitor:///var/log/osquery/osqueryd.*ERROR*]
+index = main
+sourcetype = osquery_error
+
+[monitor:///var/log/osquery/osqueryd.*WARNING*]
+index = main
+sourcetype = osquery_warning
+```
+
 ### Fluentd
 
 [Fluentd](http://www.fluentd.org/) is an open source data collector and log forwarder. It's very extensible and many people swear by it.
