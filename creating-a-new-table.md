@@ -78,8 +78,6 @@ As indicated in the spec file, our implementation will be a function called `gen
 
 using std::string;
 using boost::lexical_cast;
-using osquery::db::QueryData;
-using osquery::db::Row;
 
 namespace osquery {
 namespace tables {
@@ -105,7 +103,7 @@ QueryData genTime() {
 Let's go through this code example's key points.
 
 - Your implementation function should be in the `osquery::tables` namespace.
-- Your implementation function should accept no parameters and return an instance of `osquery::db::QueryData`
+- Your implementation function should accept no parameters and return an instance of `QueryData`
 
 #### What's a `QueryData` and `Row`?
 
