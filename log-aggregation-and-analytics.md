@@ -77,7 +77,7 @@ Logstash will index logs into ElasticSearch using a default index format of logs
 
 Kibana has an automatic dashboard for these logs and automatically field-extracts all log lines making them available for search.
 
-An example Kibana log line:
+An example Kibana log entry:
 
 ![](http://i.imgur.com/thivGYc.png)
 
