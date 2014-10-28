@@ -106,6 +106,10 @@ An example Kibana log entry:
 
 If you're forwarding logs with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder), then you're most likely going to be doing all of your analytics in Splunk.
 
+Splunk will automatically extract the relevant fields for analytics, as shown below:
+
+![](http://imgur.com/tWCPx51)
+
 ### Rsyslog, Fluentd, Scribe, etc
 
 If you're using a log forwarder which has less requirements on how data is stored (ie: Splunk Forwarders require the use of Splunk, etc), then you have many options on how you can interact with osqueryd data. It is recommended that you use whatever log analytics platform that you're comfortable with. 
