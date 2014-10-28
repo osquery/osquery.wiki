@@ -75,7 +75,7 @@ If you're forwarding logs with [LogStash](http://www.elasticsearch.org/overview/
 
 Logstash will index logs into ElasticSearch using a default index format of logstash-YYYY-MM-DD.
 
-Kibana has an automatic dashboard for these logs and automatically field-extracts all log lines making them available for search.
+Kibana has a default logstash dashboard and automatically field-extracts all log lines making them available for search.
 
 An example Kibana log entry:
 
