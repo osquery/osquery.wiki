@@ -41,10 +41,10 @@ schema([
 
 # use the implementation function to declare where in
 # osquery codebase your table is implemented. the string
-# that you pass to this function is made up of two bits
-# which are separated by an @ symbol. the first bit is
-# the name of the implementation file and the second bit
-# is the name of the function which implements the table.
+# that you pass to this function is made up of two parts
+# separated by an @ symbol. the first part is the name 
+# of the implementation file and the second part is the
+# name of the function that implements the table.
 #
 # the general pattern here is:
 #  "{table_name}@gen{TableName}"
