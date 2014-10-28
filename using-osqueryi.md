@@ -30,9 +30,9 @@ osquery>
 ### Getting help
 
 Administrative commands are prefixed with a '.'
-* to list all tables, use ".tables".
-* to list of commands, use ".help".
-* to exit the console, use ".exit".
+* to list all tables, use ".tables"
+* to list of commands, use ".help"
+* to exit the console, use ".exit"
 
 Here is some example output:
 
