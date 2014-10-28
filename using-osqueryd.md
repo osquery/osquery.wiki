@@ -6,7 +6,7 @@ osqueryd allows you to schedule queries for execution across your infrastructure
 
 ### Adding new queries
 
-By default, queries are read from a local JSON file, but more options exist. If you're interested in using your existing configuration management system with osqueryd, read the [registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins) guide.
+By default, queries are read from a local JSON file. If you're interested in using your existing configuration management system with osqueryd, read the [registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins) guide.
 
 Here is an example config:
 
