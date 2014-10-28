@@ -1,3 +1,5 @@
+# Installation
+
 osquery supports several distributions of Linux.
 
 For each supported distro, we supply vagrant infrastructure for creating native operating system packages.
@@ -27,4 +29,6 @@ make
 make package
 ```
 
-You can now distribute and install the package wherever you see fit
+# Deployment
+
+You have a package, now just follow your existing package deployment practices
