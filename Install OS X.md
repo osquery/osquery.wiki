@@ -1,6 +1,12 @@
 # Installation
 
-Clone the repo and run the following:
+Clone the repo:
+
+```
+git clone https://github.com/facebook/osquery.git
+```
+
+Run the following:
 
 ```
 make deps
