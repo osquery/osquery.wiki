@@ -129,7 +129,7 @@ Return to the root of the repository and execute `make`. This will generate the 
 
 ### Testing your table
 
-If your code compiled properly, launch the interactive query console by executing `./build/osquery/osqueryi` and try issuing your table a command: `SELECT * FROM time;`.
+If your code compiled properly, launch the interactive query console by executing `./build/[darwin|linux]/osquery/osqueryi` and try issuing your table a command: `SELECT * FROM time;`.
 
 ### Getting your query ready for use in osqueryd
 
