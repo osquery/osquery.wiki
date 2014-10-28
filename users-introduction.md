@@ -6,6 +6,6 @@ For documentation on using osqueryi, please read [using osqueryi](https://github
 
 For documentation on using osqueryd, please read [using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd)
 
-For documentation on developing for/with osquery, please start from [building the code](https://github.com/facebook/osquery/wiki/building-the-code)
+For documentation on developing for/with osquery, please read the Developer's Guide, starting with the section [building the code](https://github.com/facebook/osquery/wiki/building-the-code)
 
 For documentation on osquery's APIs, please read the [public API documentation](https://github.com/facebook/osquery/wiki/public-api)
