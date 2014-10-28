@@ -57,7 +57,7 @@ This can of course be an ES node at any endpoint address.
 
 If you use Splunk, you're probably already familiar with the [Splunk Universal Forwarder](http://docs.splunk.com/Splexicon:Universalforwarder). If you have an existing Splunk deployment in your organization, then this is the product for you.
 
-An example Splunk forwarder config may look as follows:
+An example Splunk forwarder (inputs) config may look as follows:
 
 ```
 [monitor:///var/log/osquery/osqueryd.results.log]
