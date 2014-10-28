@@ -1,10 +1,12 @@
-osqueryi is the interactive query console which comes with osquery. If you've ever used a SQL database, you're probably familiar with this kind of workflow.
+osqueryi is the interactive query console which comes with osquery.
 
 ### Executing SQL queries
 
-Once you've opened the shell, feel free to run arbitrary SQL commands using osquery tables. All major SQL functionality is supported. For more information on SQL syntax, see the documentation on [SQL as understood by SQLite](http://www.sqlite.org/lang.html).
+osqueryi lets you run commands and query osquery tables.
 
-Consider the following query:
+For SQL syntax help, see [SQL as understood by SQLite](http://www.sqlite.org/lang.html).
+
+Here is an example query:
 
 ```
 osquery> SELECT DISTINCT
@@ -27,7 +29,12 @@ osquery>
 
 ### Getting help
 
-There are a few non-SQL administration commands which may be useful to you as well. Note that all non-SQL commands start with the "." character. For example, to list all tables, type ".tables". To get information on other commands, type ".help". To exit the console, use ".exit". Consider the following example:
+Administrative commands are prefixed with a '.'
+* to list all tables, use ".tables".
+* to list of commands, use ".help".
+* to exit the console, use ".exit".
+
+Here is some example output:
 
 ```
 osquery> .tables
