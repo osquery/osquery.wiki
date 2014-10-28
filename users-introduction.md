@@ -1,4 +1,4 @@
-The **osquery** project has multiple components. The current components are
+The osquery project has multiple components. The current components are
 * osqueryi, the interactive query console
 * osqueryd, the distributed host monitoring daemon.
 
