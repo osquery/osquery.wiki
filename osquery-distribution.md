@@ -34,15 +34,11 @@ This tool will recursively identify the specific versions of homebrew dependenci
 - the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) that is responsible for osqueryd
 - the osqueryd config file that was specified via the command line
 
-`make_osx_package.sh` uses homebrew on your system to create an exact replica of your installed packages. This way, if you distribute Boost 1.56.0 (and other common C++ libraries) to your entire organization as apart of osquery, one of the following will be true:
+`make_osx_package.sh` uses homebrew to create an exact replica of your installed packages. This ensures osquery has it's specific dependencies bundled (ex: Boost 1.56.0), but also ensures that existing environment/system dependencies aren't clobbered.
 
-- **The user doesn't write C++ on their laptop:** these users should take no notice that you've installed the libraries.
-- **The user is a Homebrew user and a C++ developer:** you installed a new version of the "boost" package for them and set it as default. These files will seamlessly work with the user's existing brew environment.
-- **The user uses a package manager which is not Homebrew:** the user should not notice that you've installed these files. The core libraries are installed in a directory which isn't used by other package managers (typically `/usr/local/Cellar`).
+If you have OSX hosts that are used for C++ development or have package managers other than Homebrew, you don't have to worry about osquery negatively impacting developers or existing package managers. Core libraries are installed in a unique directory (not `/usr/local/Cellar`).
 
-Being able to make homebrew dependencies completely relocatable allows us to offer both developers and systems administrators a great experience.
-
-Consider the following output from running `make_osx_package.sh`:
+Here is the output from us running `make_osx_package.sh`:
 
 ```
 $ ./tools/make_osx_package.sh -c ~/Desktop/osquery.conf
@@ -63,8 +59,10 @@ $ ./tools/make_osx_package.sh -c ~/Desktop/osquery.conf
 [+] package created at ~/git/osquery/osqueryd.pkg
 ```
 
-As the output indicates, the completely distributable package is available at `~/git/osquery/osqueryd.pkg`. Load that package into your favorite OS X package distribution system ([JAMF](http://www.jamfsoftware.com/), [Chef](https://www.getchef.com/chef/), etc) and your clients will be running osqueryd after they install the package.
+As you can see, the distributable package can be found at `~/git/osquery/osqueryd.pkg`.
+
+You can now use your existing package distribution system ([JAMF](http://www.jamfsoftware.com/), [Chef](https://www.getchef.com/chef/), etc) to push this package to your infrastructure.
 
 ### Additional customization
 
-The `make_osx_package.sh` tool is relatively straightforward. If you want to modify the command-line arguments used to start osquery, simply modify the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) before you run the script.
+If you want to modify the command-line arguments used to start osquery, modify the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) before you run `make_osx_package.sh`.
