@@ -13,10 +13,9 @@ When it comes to aggregating the logs that osqueryd generates, you have several 
 
 ### Logstash
 
-There are many ways to forward logs to [Logstash](http://logstash.net/). Some of the more notable options include:
-- [LogStash Forwarder](http://www.elasticsearch.org/overview/logstash/)
-- [Woodchuck](https://github.com/danryan/woodchuck)
-- [Beaver](https://github.com/josegonzalez/python-beaver)
+One of the more popular methods of forwarding logs is with [LogStash](http://www.elasticsearch.org/overview/logstash/).
+
+Logstash enables you to ingest osquery logs with its standard input plugin and then configure any of the extensive list of [outputs plugins][here](http://logstash.net/docs/1.4.2/).
 
 ### Splunk
 
