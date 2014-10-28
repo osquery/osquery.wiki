@@ -4,19 +4,7 @@ osqueryd is the host monitoring daemon which is included with osquery.
 
 osqueryd allows you to schedule queries for execution across your infrastructure. The daemon aggregates query results over time and generates logs which indicate state change in your infrastructure. These logs can be used to gain insight into your infrastructure. 
 
-## An example
-
-    {
-      "name": "macosx_kernel_extensions",
-      "query": "SELECT * FROM kextstat;",
-      "interval": 10
-    },
-
-This query documents changes to an OSX host's kernel extensions, with a refresh interval of 10 seconds.
-
 ### Adding new queries
-
-Scheduled queries are configured via the config interface.
 
 By default, queries are read from a local JSON file, but more options exist. If you're interested in using your existing configuration management system with osqueryd, read the [registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins) guide.
 
@@ -26,9 +14,9 @@ Here is an example config:
 {
   "scheduledQueries": [
     {
-      "name": "awesome",
-      "query": "SELECT col1, col2, pid FROM awesome_table;",
-      "interval": 60
+      "name": "macosx_kextstat",
+      "query": "SELECT * FROM kextstat;",
+      "interval": 10
     },
     {
       "name": "foobar",
@@ -39,11 +27,11 @@ Here is an example config:
 }
 ```
 
-This config tells osqueryd to schedule two queries: "awesome" and "foobar".
+This config tells osqueryd to schedule two queries: "macosx_kextstat" and "foobar".
 * the "name" must be unique
 * the "interval" specifies query frequency, in seconds
 
-The daemon will then execute these queries at the defined intervals.
+The first query will document changes to an OSX host's kernel extensions, with a query interval of 10 seconds.
 
 The results of your query are cached on disk via [RocksDB](http://rocksdb.org/). On first query run, all of the results are stored in RocksDB. On subsequent runs, only result-set changes are logged to RocksDB.
 
