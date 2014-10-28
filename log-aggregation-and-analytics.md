@@ -14,7 +14,7 @@ When it comes to aggregating the logs that osqueryd generates, you have several 
 ### Logstash
 
 There are many ways to forward logs to [Logstash](http://logstash.net/). Some of the more notable options include:
-
+- [LogStash Forwarder](http://www.elasticsearch.org/overview/logstash/)
 - [Woodchuck](https://github.com/danryan/woodchuck)
 - [Beaver](https://github.com/josegonzalez/python-beaver)
 
