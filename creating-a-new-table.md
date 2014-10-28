@@ -57,6 +57,8 @@ As an aside, you may be thinking that the syntax used for declaring the schema o
 
 Although it's possible to get fancy here and try to use inheritance for Column objects, use loops in your table spec, etc. please don't.
 
+If you have a great idea for a new virtual table or would like inspiration, check out the [`virtual tables`](https://github.com/facebook/osquery/issues?q=is%3Aopen+is%3Aissue+label%3A%22virtual+tables%22) label in the osquery issues 
+
 #### Where do I put the spec?
 
 You may be wondering how osquery handles cross-platform support while still allowing operating-system specific tables. The osquery build process takes care of this by only generating the relevant code based on a directory structure convention. 
