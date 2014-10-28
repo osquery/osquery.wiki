@@ -31,4 +31,4 @@ make package
 
 # Deployment
 
-You have a package, now just follow your existing package deployment practices
+Use your existing package deployment procedures to push the package
