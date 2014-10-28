@@ -2,13 +2,17 @@ osqueryd is the host monitoring daemon which is included with osquery.
 
 ## What does osqueryd do?
 
-osqueryd allows you to schedule queries for execution across your infrastructure. The daemon aggregates query results over time and generates logs which indicate state changes in your infrastructure. These logs can be used to gain insight into the security, performance, configuration and state of your infrastructure.
+osqueryd allows you to schedule queries for execution across your infrastructure. The daemon aggregates query results over time and generates logs which indicate state change in your infrastructure. These logs can be used to gain insight into your infrastructure. 
 
-osqueryd can use your existing infrastructure because of it's plugin architecture.
+## An example
 
-## Scheduling queries
+    {
+      "name": "macosx_kernel_extensions",
+      "query": "SELECT * FROM kextstat;",
+      "interval": 10
+    },
 
-osqueryd works by allowing you to specify a SQL query which represents interesting information about an operating system. If the result of a scheduled query changes, you should know about it. Consider a query like `SELECT name FROM kextstat;`. On OS X, this query will return the names of all currently loaded kernel extensions. Perhaps, in your environment, that's interesting information and you'd like to know whenever that changes (ie: a new kernel extension is added or one is removed). If you schedule that query, osqueryd will tell you whenever the result set changes. So by scheduling `SELECT * FROM kextstat;` with an interval of `10`, osqueryd will let you know whenever a new kernel extension has been added or removed with a refresh interval of 10 seconds.
+This query documents changes to an OSX host's kernel extensions, with a refresh interval of 10 seconds.
 
 ### Adding new queries to the config
 
