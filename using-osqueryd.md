@@ -1,35 +1,5 @@
 osqueryd is the host monitoring daemon which is included with osquery.
 
-### Overview
-
-```
-$ osqueryd --help
-
-  osqueryd
-    --help, -h            Print help and usage information
-
-    --config_retriever    The config plugin to use (ex: filesystem, http)
-                            Default: filesystem
-
-    --config_path         If using the filesystem config plugin, the path where
-                          your osquery JSON config file can be found
-                            Default: /var/osquery/osquery.conf
-
-    --log_receiver        The logger plugin to use (ex: filesystem, scribe)
-                            Default: filesystem
-
-    --log_dir             The directory which you would like to store your
-                          output logs
-                            Default: /var/log/osquery/
-
-    -v                    Increase output verbosity
-                            Example: -v=3
-```
-
-For detailed information on how you should configure options like `log_dir` and `log_receiver`, check out the [logging options guide](https://github.com/facebook/osquery/wiki/logging-options).
-
-For detailed information on how you should configure options like `config_path` and `config_retriever`, check out the [config options guide](https://github.com/facebook/osquery/wiki/config-options).
-
 ## What does osqueryd do?
 
 osqueryd is a low-footprint distributed host monitoring daemon which allows you to schedule queries to be executed across your entire infrastructure. The daemon takes care of aggregating the query results over time and generates logs which indicate state changes in your infrastructure. You can use this to maintain insight into the security, performance, configuration and state of your entire infrastructure. osqueryd's logging can integrate right into your internal log aggregation pipeline, regardless of your technology stack, via a robust plugin architecture.
