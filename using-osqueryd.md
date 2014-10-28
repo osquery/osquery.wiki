@@ -1,6 +1,6 @@
 osqueryd is the host monitoring daemon which is included with osquery.
 
-## What does osqueryd do?
+## What does it do?
 
 osqueryd allows you to schedule queries for execution across your infrastructure. The daemon aggregates query results over time and generates logs which indicate state change in your infrastructure. These logs can be used to gain insight into changes you may be interested in.
 
