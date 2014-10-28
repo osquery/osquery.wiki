@@ -8,7 +8,7 @@ For more information about the features and capabilities of the osquery toolchai
 
 ## Getting Started
 
-If you're interested in **installing and using osquery**, check out the install guide for [OS X](https://github.com/facebook/osquery/wiki/install-os-x) and [Linux](https://github.com/facebook/osquery/wiki/install-linux).
+If you're interested in **installing osquery**, check out the install guide for [OS X](https://github.com/facebook/osquery/wiki/install-os-x) and [Linux](https://github.com/facebook/osquery/wiki/install-linux).
 
 If you're interested in **deploying osquery** to provide your organization with deeper insight into your Linux and OS X hosts, check out the [using osqueryd guide](https://github.com/facebook/osquery/wiki/using-osqueryd) as well as the [deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide).
 
