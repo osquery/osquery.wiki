@@ -25,7 +25,7 @@ An example Logstash to ElasticSearch config may look like this:
 
 input {
   file {
-    path => "/var/log/osqueryosqueryd.results.log"
+    path => "/var/log/osquery/osqueryd.results.log"
     type => "osquery_json"
     codec => "json"
   }
@@ -49,9 +49,9 @@ output {
 
 ```
 
-This will send the json formatted logs from the results log to an elasticsearch instance listening on 127.0.0.1. 
+This will send the JSON formatted logs from the results log to an elasticsearch instance listening on 127.0.0.1. 
 
-This can of course be an ES node at any endpoint address.
+This can be an Elasticsearch node at any endpoint address.
 
 ### Splunk
 
