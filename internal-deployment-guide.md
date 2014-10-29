@@ -18,4 +18,4 @@ Being an open source product, osquery is completely customizable.
 
 ## Deployment
 
-See our [distribution guide](https://github.com/facebook/osquery/wiki/osquery-distribution).
+See our [deployment guide](https://github.com/facebook/osquery/wiki/Deployment).
