@@ -12,7 +12,6 @@
   - [Introduction](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
   - [Deployment](osquery-distribution)
   - [Consuming Logs](https://github.com/facebook/osquery/wiki/log-aggregation-and-analytics)
-  - [Transporting Logs](https://github.com/facebook/osquery/wiki/registering-logger-plugins)
   - [Configuration](https://github.com/facebook/osquery/wiki/registering-config-plugins)
 - **Developer's Guide**
   - **Introduction**
