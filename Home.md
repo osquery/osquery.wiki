@@ -4,7 +4,7 @@ osquery is an operating system instrumentation framework and toolset for *nix ba
 
 osquery exposes an operating system as a high-performance relational database. This allows you to write SQL-based queries to explore operating system data.
 
-For more information about the features and capabilities of the osquery toolchain, read the [overview page](https://github.com/facebook/osquery/wiki/Overview).
+For more information about the features and capabilities of osquery, read the [overview page](https://github.com/facebook/osquery/wiki/Overview).
 
 ## Getting Started
 
