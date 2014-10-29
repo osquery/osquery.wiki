@@ -14,7 +14,7 @@
   - [Consuming Logs](https://github.com/facebook/osquery/wiki/log-aggregation-and-analytics)
   - [Creating custom tables](https://github.com/facebook/osquery/wiki/creating-a-new-table)
   - [Transporting Logs](https://github.com/facebook/osquery/wiki/registering-logger-plugins)
-  - [Using internal config distribution infrastructure](https://github.com/facebook/osquery/wiki/registering-config-plugins)
+  - [Configuration](https://github.com/facebook/osquery/wiki/registering-config-plugins)
 - **Developer's Guide**
   - **Introduction**
     - [Building the code](https://github.com/facebook/osquery/wiki/building-the-code)
