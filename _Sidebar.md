@@ -10,7 +10,7 @@
   - [Public API](https://github.com/facebook/osquery/wiki/public-api)
 - **Deployment Guide**
   - [Introduction](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
-  - [Deployment](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
+  - [Deployment](https://github.com/facebook/osquery/wiki/Deployment)
   - [Log Aggregation](https://github.com/facebook/osquery/wiki/Log-Aggregation)
   - [Configuration](https://github.com/facebook/osquery/wiki/registering-config-plugins)
 - **Developer's Guide**
