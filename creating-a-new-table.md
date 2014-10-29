@@ -59,11 +59,9 @@ schema([
 implementation("time@genTime")
 ```
 
-You can leave the comments out in your production spec. Shoot for simplicity, do not go "hard in the paint" an do things like inheritance for Column objects, loops in your table spec, etc.
+You can leave the comments out in your production spec. Shoot for simplicity, do not go "hard in the paint" and do things like inheritance for Column objects, loops in your table spec, etc.
 
-You might be thinking "this syntax looks similar to Python?". Well, that's because it is! The build process actually parses the spec files as if they were Python code and meta-programs necessary C/C++ implementation files.
-
-If you have a great idea for a new virtual table or would like inspiration, check out the [`virtual tables`](https://github.com/facebook/osquery/issues?q=is%3Aopen+is%3Aissue+label%3A%22virtual+tables%22) label in the osquery issues 
+You might wonder "this syntax looks similar to Python?". Well, it is! The build process actually parses the spec files as Python code and meta-programs necessary C/C++ implementation files.
 
 #### Where do I put the spec?
 
@@ -75,7 +73,9 @@ You may be wondering how osquery handles cross-platform support while still allo
 
 ### Creating your implementation
 
-As indicated in the spec file, our implementation will be a function called `genTime` in the file `osquery/tables/utility/time.cpp`. Let's go ahead and create that file with the following content:
+As indicated in the spec file, our implementation will be in a function called `genTime` in the file `osquery/tables/utility/time.cpp`.
+
+Here is that code:
 
 ```cpp
 // Copyright 2004-present Facebook. All Rights Reserved.
@@ -108,7 +108,7 @@ QueryData genTime() {
 }
 ```
 
-Let's go through this code example's key points.
+Key points to remember:
 
 - Your implementation function should be in the `osquery::tables` namespace.
 - Your implementation function should accept no parameters and return an instance of `QueryData`
