@@ -22,8 +22,6 @@
     - [Creating a new table](https://github.com/facebook/osquery/wiki/creating-a-new-table)
     - [OS Event Publish Subscribe Framework](https://github.com/facebook/osquery/wiki/pub-sub-framework)
     - [Command-line flags](https://github.com/facebook/osquery/wiki/options-arguments)
-  - **Project Documents**
-    - [Current goals](https://github.com/facebook/osquery/wiki/goals)
   - **Performance**
     - [Overview](https://github.com/facebook/osquery/wiki/performance-overview)
     - [Testing for memory leaks](https://github.com/facebook/osquery/wiki/memory-leaks)
