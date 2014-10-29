@@ -1,12 +1,14 @@
 ## Introduction
 
-SQL tables are used to represent abstract operating system concepts. For example, running processes.
+SQL tables are used to represent abstract operating system concepts, like running processes.
 
-A table can be used in conjunction with existing tables via operations like sub-queries and joins. This allows for a rich data exploration experience.
+A table can be used in conjunction with other tables via operations like sub-queries and joins. This allows for a rich data exploration experience.
 
 While osquery ships with a default set of tables, osquery provides an API that allows you to create new tables. This allows you to add to the existing capabilities of the product.
 
-You can explore the existing tables [here] (https://github.com/facebook/osquery/tree/master/osquery/tables)
+You can explore existing tables [here] (https://github.com/facebook/osquery/tree/master/osquery/tables)
+
+Tables that are up for grabs in terms of development can be found [here] (https://github.com/facebook/osquery/issues?q=is%3Aopen+is%3Aissue+label%3A%22virtual+tables%22)
 
 ## Creating your own table
 
@@ -22,7 +24,7 @@ Column values will be dynamically computed at query time.
 
 ### Table specifications
 
-Under the hood, osquery uses a set of lower level libraries from SQLite core to create what SQLite calls "virtual tables". The default API for creating virtual tables is relatively complex.
+Under the hood, osquery uses libraries from SQLite core to create "virtual tables". The default API for creating virtual tables is relatively complex.
 
 osquery has abstracted this complexity away, allowing you to write a simple table declaration.
 
@@ -57,11 +59,9 @@ schema([
 implementation("time@genTime")
 ```
 
-Feel free to leave the comments out in your production spec. The function names are pretty intuitive. 
+You can leave the comments out in your production spec. Shoot for simplicity, do not go "hard in the paint" an do things like inheritance for Column objects, loops in your table spec, etc.
 
-As an aside, you may be thinking that the syntax used for declaring the schema of tables is very similar to Python. Well, that's because it is! The build process actually parses the spec files as if they were Python code and meta-programs necessary C/C++ implementation files.
-
-Although it's possible to get fancy here and try to use inheritance for Column objects, use loops in your table spec, etc. please don't.
+You might be thinking "this syntax looks similar to Python?". Well, that's because it is! The build process actually parses the spec files as if they were Python code and meta-programs necessary C/C++ implementation files.
 
 If you have a great idea for a new virtual table or would like inspiration, check out the [`virtual tables`](https://github.com/facebook/osquery/issues?q=is%3Aopen+is%3Aissue+label%3A%22virtual+tables%22) label in the osquery issues 
 
