@@ -1,26 +1,32 @@
 ## Introduction
 
-The core of osquery is a SQL language where tables represent abstract operating system concepts. osquery provides a simple API for creating new tables. Any new table you write can be used in conjunction with existing tables via sub-queries, joins, etc. This allows for a rich data exploration experience.
+SQL tables are used to represent abstract operating system concepts. For example, running processes.
 
-Perhaps you want to expose some information about a part of the operating system which isn't currently implemented by osquery. Perhaps you want to use osquery to query something proprietary and internal. All of these use-cases are supported and more, using osquery's table API.
+A table can be used in conjunction with existing tables via operations like sub-queries and joins. This allows for a rich data exploration experience.
+
+While osquery ships with a default set of tables, osquery provides an API that allows you to create new tables. This allows you to add to the existing capabilities of the product.
+
+You can explore the existing tables [here] (https://github.com/facebook/osquery/tree/master/osquery/tables)
 
 ## Creating your own table
 
-This guide is going to take you through creating a new, very simple osquery table. We'll show you how to get all the knobs turning and leave the creative programming as an exercise for the reader.
+Lets walk through an exercise where we build a 'time' table.
 
-The table that we're going to be implementing is going to be a "time" table. The table will have one row and that row will have three columns:
+The table will have one row, and that row will have three columns:
 
 - hour
 - minute
 - second
 
-The values of the columns will be determined by the current time, which will be dynamically computed at query time.
+Column values will be dynamically computed at query time.
 
-### Declare the schema for your table
+### Table specifications
 
-Under the hood, osquery uses a set of lower level libraries from SQLite core to create what SQLite calls "virtual tables". The API for creating virtual tables is very complex. In order to make creating new tables as easy as possible, osquery comes with a set of tools to make this easier.
+Under the hood, osquery uses a set of lower level libraries from SQLite core to create what SQLite calls "virtual tables". The default API for creating virtual tables is relatively complex.
 
-Instead of writing low-level C code which consumes SQLite APIs, you can write a simple table declaration. osquery developers call these files "table specs", short for "table specifications". For our time table, our spec would look like this:
+osquery has abstracted this complexity away, allowing you to write a simple table declaration.
+
+For our time exercise, it would look like the following:
 
 ```python
 # use the table_name function to define what the name of
