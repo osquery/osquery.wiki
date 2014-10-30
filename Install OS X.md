@@ -1,9 +1,9 @@
 # Installation
 
-To build osquery on OS X, you need `pip` and `brew` installed.
+To build osquery on OS X, you need `pip` and `brew` installed. Check the [brew](http://brew.sh/) homepage for installation instructions. And the 'recommended' way to install pip on OS X: 
 
 ```
-pip install Jinja2
+sudo easy_install pip
 ```
 
 Clone the repo:
