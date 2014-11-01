@@ -13,7 +13,7 @@ namespace osquery {
 class InternalConfigPlugin : public ConfigPlugin {
  public:
   std::pair<osquery::Status, std::string> genConfig() {
-    internal::ConfigeApi api;
+    internal::ConfigApi api;
     std::string content;
     api.getConfig("osquery/osquery", &content);
     return std::make_pair(Status(0, "OK"), content);
