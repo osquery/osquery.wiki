@@ -22,9 +22,8 @@ Supported distributions are:
 Once you have logged into the vagrant box, run the following to create a package:
 
 ```
-sudo su
 cd /vagrant
-./tools/provision.sh
+sudo make deps
 make
 make package
 ```
