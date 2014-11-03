@@ -1,6 +1,6 @@
 # Installation
 
-To install osquery on OS X, you need `brew` installed. Check the [brew](http://brew.sh/) homepage for installation instructions. 
+The easiest way to install osquery on OS X is via Homebrew. Check the [Homebrew](http://brew.sh/) homepage for installation instructions. 
 
 Run the following:
 
