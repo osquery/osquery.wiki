@@ -18,4 +18,4 @@ brew upgrade osquery
 
 # Deployment
 
-If you're a systems administrator and you'd like to deploy osquery on OS X machines in your corporate environment, see [osquery-distribution](https://github.com/facebook/osquery/wiki/osquery-distribution)
+If you're a systems administrator and you'd like to deploy osquery on OS X machines in your corporate environment, see [the distribution guide](https://github.com/facebook/osquery/wiki/osquery-distribution).
