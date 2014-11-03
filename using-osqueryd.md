@@ -145,8 +145,6 @@ Example output of `SELECT name, path, pid FROM processes;` (whitespace added for
 
 ## Log transport
 
-As previously mentioned, osqueryd's _application logs_ and _results logs_ are written to the filesystem. 
+As previously mentioned, osqueryd's _application logs_ are written to the filesystem. If you want to aggregate and collect these logs from the filesystem, you can use an agent like fluentd, rsyslog, logstash, or Splunk universal forwarder.
 
-If you want to aggregate and collect these logs from the filesystem, you can use an agent like fluentd, rsyslog, logstash, or Splunk universal forwarder.
-
-If you prefer to directly transport your logs to something like Scribe or Flume, you can utilize the plugin architecture and [register a logger plugin](https://github.com/facebook/osquery/wiki/registering-logger-plugins).
+For the _results logs_, if you prefer to directly transport your logs to something like Scribe or Flume, you can utilize the plugin architecture and [use a logger plugin](https://github.com/facebook/osquery/wiki/registering-logger-plugins).
