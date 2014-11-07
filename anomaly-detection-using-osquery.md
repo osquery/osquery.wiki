@@ -31,7 +31,7 @@ SELECT * FROM startup_items;
 +--------------+----------------------------------------------------------+
 ```
 
-Looks like a pesky `/Applications/Wireshark.app` was added. So how do we see this at scale? If this query is running as a scheduled query then osqueryd will log (to whatever logging plugin you have configured) the differential event.
+Looks like a pesky `/Applications/Wireshark.app` was added. So how do we see this at scale? If this query is running as a scheduled query then osqueryd will log (to whatever logging plugin you have configured) the differential event. See [Log Aggregation](Log-Aggregation) for a short overview of collecting osquery logs.
 
 ```
 {
