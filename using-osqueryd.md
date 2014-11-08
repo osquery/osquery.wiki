@@ -6,7 +6,7 @@ osqueryd allows you to schedule queries for execution across your infrastructure
 
 ## Adding queries
 
-By default, queries are read from a local JSON file. If you're interested in using your existing configuration management system with osqueryd, read the [registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins) guide.
+By default, queries are read from a local JSON file. If you're interested in using your existing configuration management system with osqueryd, read the [[registering config plugins|registering-config-plugins]] guide.
 
 Here is an example config:
 
@@ -31,7 +31,7 @@ This config tells osqueryd to schedule two queries: "macosx_kextstat" and "fooba
 * the "name" must be unique
 * the "interval" specifies query frequency, in seconds
 
-The first query will document changes to an OSX host's kernel extensions, with a query interval of 10 seconds.
+The first query will document changes to an OSX host's kernel extensions, with a query interval of 10 seconds. Consider using osquery's [[performance tooling|performance-tooling]] to understand the performance impact for each query.
 
 The results of your query are cached on disk via [RocksDB](http://rocksdb.org/). On first query run, all of the results are stored in RocksDB. On subsequent runs, only result-set changes are logged to RocksDB.
 
