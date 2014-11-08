@@ -1,6 +1,8 @@
-One application of the visibility provided by osquery is malfeasant anomaly detection. A deployment of osquery will immediately establish a baseline of information provided by the configured/scheduled queries.
+## Introduction
 
-Let's use a simple select all:
+One application of the visibility provided by osquery is malfeasant anomaly detection. A [[deployment|Deployment]] of osquery will immediately establish a baseline of information provided by the configured/scheduled queries.
+
+Let's use a simple select all in [[oqueryi|using-osqueryi]]:
 
 ```SQL
 SELECT * FROM startup_items;
@@ -31,7 +33,11 @@ SELECT * FROM startup_items;
 +--------------+----------------------------------------------------------+
 ```
 
-Looks like a pesky `/Applications/Wireshark.app` was added. So how do we see this at scale? If this query is running as a scheduled query then osqueryd will log (to whatever logging plugin you have configured) the differential event. See [Log Aggregation](Log-Aggregation) for a short overview of collecting osquery logs.
+Looks like a pesky `/Applications/Wireshark.app` was added. So how do we see this at scale? If this query is running as a scheduled query then [[osqueryd|using-osqueryd]] will log (to whatever logging plugin you have configured) the differential event. 
+
+## Logging Anomalies
+
+See [Log Aggregation](Log-Aggregation) for a short overview of collecting osquery logs.
 
 ```
 {
@@ -52,5 +58,6 @@ Now consider the recent WireLurker malware. Instead of searching for known launc
 /Library/LaunchDaemons/com.apple.machook_damon.plist
 /Library/LaunchDaemons/com.apple.globalupdate.plist
 ```
-We can schedule a query: `SELECT path, label, program_arguments, inetd_compatibility, root_directory FROM launchd;` and alert on differential additions. Where the original baseline: `select count(*) from launchd;` may return hundreds of items, the differentials going forward *should* be far fewer.
+
+We can [[schedule|using-osqueryd]] a query: `SELECT path, label, program_arguments, inetd_compatibility, root_directory FROM launchd;` and alert on differential additions. Where the original baseline: `select count(*) from launchd;` may return hundreds of items, the differentials going forward *should* be far fewer.
 
