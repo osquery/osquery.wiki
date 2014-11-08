@@ -4,19 +4,19 @@ osquery is an operating system instrumentation framework and toolset for *nix ba
 
 osquery exposes an operating system as a high-performance relational database. This allows you to write SQL-based queries to explore operating system data.
 
-For more information about the features and capabilities of osquery, read the [overview page](https://github.com/facebook/osquery/wiki/Overview).
+For more information about the features and capabilities of osquery, read the [[overview page|Overview]].
 
 ## Getting Started
 
-If you're interested in **installing osquery**, check out the install guide for [OS X](https://github.com/facebook/osquery/wiki/install-os-x) and [Linux](https://github.com/facebook/osquery/wiki/install-linux).
+If you're interested in **installing osquery**, check out the install guide for [[OS X|install-os-x]] and [[Linux|install-linux]].
 
-If you're interested in **deploying osquery** to provide your organization with deeper insight into your Linux and OS X hosts, check out the [using osqueryd guide](https://github.com/facebook/osquery/wiki/using-osqueryd) as well as the [deployment guide](https://github.com/facebook/osquery/wiki/internal-deployment-guide).
+If you're interested in **deploying osquery** to provide your organization with deeper insight into your Linux and OS X hosts, check out the [[using osqueryd guide|using-osqueryd]] as well as the [[deployment guide|Deployment]].
 
-If you're interested in **performing ad-hoc queries**, check out [using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi).
+If you're interested in **performing ad-hoc queries**, check out [[using osqueryi|using-osqueryi]].
 
-If you're interested in **extending one of the existing osquery products** or improving core libraries, read the extensive documentation which can be found on the wiki's right sidebar. You should start with "[building the code](https://github.com/facebook/osquery/wiki/building-the-code)" and "[contributing code](https://github.com/facebook/osquery/wiki/contributing-code)".
+If you're interested in **extending one of the existing osquery products** or improving core libraries, read the extensive documentation which can be found on the wiki's right sidebar. You should start with "[[building the code|building-the-code]]" and "[[contributing code|contributing-code]]".
 
-If you're interest in **using osquery's functionality in your own tool**, check out the [public API documentation](https://github.com/facebook/osquery/wiki/public-api).
+If you're interest in **using osquery's functionality in your own tool**, check out the [[public API documentation|public-api]].
 
 ## Getting help
 
