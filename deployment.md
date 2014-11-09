@@ -22,7 +22,7 @@ A high-level overview:
 
 ### Creating a package for your organization
 
-Once you've [[built the code|building-the-code]] and [[set up a config|using-osqueryd], run the following command from the root of the osquery repository:
+Once you've [[built the code|building-the-code]] and [[set up a config|using-osqueryd]], run the following command from the root of the osquery repository:
 
 ```
 $ ./tools/make_osx_package.sh -c ~/path/to/my/osquery.conf
