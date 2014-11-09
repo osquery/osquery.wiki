@@ -28,8 +28,6 @@ make
 make package
 ```
 
-Note: on CentOS you need to install cmake: `sudo yum install cmake`.
-
 # Deployment
 
 If you're interested in using osquery to monitor Linux servers in a production environment, see the [deployment guide](https://github.com/facebook/osquery/wiki/Deployment#linux).
