@@ -9,7 +9,8 @@ This guide provides an overview and tutorial for assuring performance of the osq
 The osquery tooling provides a full-featured profiling script. The script can evaluate table, query, and scheduled query performance on a system. Before scheduling a set of queries on your enterprise hosts, it is best practice to measure the expected performance impact:
 
 Consider the following `osquery.conf`:
-```
+
+```json
 {
   "scheduledQueries": [
     {
