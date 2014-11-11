@@ -43,7 +43,7 @@ Using the [Log Aggregation Guide](Log-Aggregation), you will receive log lines l
 }
 ```
 
-It's clear that a suspicious application called "Phone" was installed on Nov 7th at 09:42 AM.
+It's clear that a suspicious application called "Phone" was added to a host's set of startup items on Nov 7th at 09:42 AM.
 
 ### Case-study: WireLurker
 
