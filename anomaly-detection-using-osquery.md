@@ -4,7 +4,7 @@ One application of the visibility provided by osquery is malfeasant anomaly dete
 
 Let's use a simple select all in [[oqueryi|using-osqueryi]]:
 
-```SQL
+```
 SELECT * FROM startup_items;
 
 +--------------+----------------------------------------------------------+
@@ -20,7 +20,7 @@ The first time this runs on my test system I'll see expected results, but from a
 
 Now, let's act "maliciously" and add a new item to the startup list and run the query again:
 
-```SQL
+```
 SELECT * FROM startup_items;
 
 +--------------+----------------------------------------------------------+
