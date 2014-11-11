@@ -21,6 +21,7 @@
     - [Formatting your code](https://github.com/facebook/osquery/wiki/formatting-your-code)
     - [Unit tests](https://github.com/facebook/osquery/wiki/unit-tests)
     - [Creating a new table](https://github.com/facebook/osquery/wiki/creating-a-new-table)
+    - [Performance tooling](https://github.com/facebook/osquery/wiki/performance-tooling)
     - [OS Event Publish Subscribe Framework](https://github.com/facebook/osquery/wiki/pub-sub-framework)
     - [Command-line flags](https://github.com/facebook/osquery/wiki/options-arguments)
     - [Latency and performance safety](https://github.com/facebook/osquery/wiki/latency-and-performance-safety)
