@@ -22,6 +22,7 @@
     - [Creating a new table](https://github.com/facebook/osquery/wiki/creating-a-new-table)
     - [OS Event Publish Subscribe Framework](https://github.com/facebook/osquery/wiki/pub-sub-framework)
     - [Command-line flags](https://github.com/facebook/osquery/wiki/options-arguments)
+    - [Latency and performance safety](https://github.com/facebook/osquery/wiki/latency-and-performance-safety)
   - **Registering new plugins**
     - [Registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins)
     - [Registering logger plugins](https://github.com/facebook/osquery/wiki/registering-logger-plugins)
