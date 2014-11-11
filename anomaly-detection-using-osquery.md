@@ -2,7 +2,7 @@
 
 An osquery [[deployment|Deployment]] can help you establish a infrastructural baseline, allowing you to detect malicious anomalies via scheduled queries.
 
-This will help you catch known bad ([WireLurker](http://bits.blogs.nytimes.com/2014/11/05/malicious-software-campaign-targets-apple-users-in-china/), IceFog, Imuler, ...), and more importantly, unknown bad.
+This will help you catch known bad ([WireLurker](http://bits.blogs.nytimes.com/2014/11/05/malicious-software-campaign-targets-apple-users-in-china/), IceFog, Imuler, etc), and more importantly, unknown bad.
 
 As an illustrative example, let's look at MacOSX startup items for a given laptop using [[oqueryi|using-osqueryi]]:
 
@@ -24,10 +24,9 @@ Now imagine this same system is compromised at a later date.
 
 We can use osquery's log aggregation capabilities to easily pinpoint when the attack occurred and what was installed.
 
-
 ## Looking at the logs
 
-Using the [Log Aggregation Guide](Log-Aggregation), you will receive log lines like the following in your datastore (ElasticSearch, Splunk, whatever):
+Using the [Log Aggregation Guide](Log-Aggregation), you will receive log lines like the following in your datastore (ElasticSearch, Splunk, etc):
 
 ```json
 {
@@ -47,7 +46,7 @@ It's clear that a suspicious application called "Phone" was added to a host's se
 
 ### Case-study: WireLurker
 
-In November, Palo Alto Networks [discovered](http://researchcenter.paloaltonetworks.com/2014/11/wirelurker-new-era-os-x-ios-malware/) a new piece of OSX malware called Wirelurker.
+In November, Palo Alto Networks [discovered](http://researchcenter.paloaltonetworks.com/2014/11/wirelurker-new-era-os-x-ios-malware/) a new piece of OS X malware called Wirelurker.
 
 If you have osquery deployed, you can search for their static IOCs (indicators of compromise):
 
