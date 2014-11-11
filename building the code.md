@@ -24,6 +24,13 @@ make test
 
 We offer the `make deps` command to make it easier for developers to get started with the osquery project. `make deps` uses homebrew for OS X and traditional package managers for various distributions of Linux. If you're trying to run our automatic tool on a machine that is extremely customized and configured, `make deps` may try to install software that conflicts with software you have installed. If this happens, please create an issue and/or submit a pull request with a fix. We'd like to support as many operating systems as possible.
 
+When trying to make, if you encounter:
+```
+Requested dependencies have changed, run: sudo make deps
+```
+
+You must run `make deps` to make sure you are pooling in the most-recent dependency assumptions. This error typically means a new virtual table has been added that includes new third-party development libraries.
+
 ## Additional dependencies
 
 `make deps` will take care of installing everything you need to compile osquery. However, to properly develop and contribute code, you'll need to install some additional programs. If you write C++ often, you likely already have these programs installed. We don't bundle these tools with osquery because many programmers are quite fond of their personal installations of LLVM utilities, debuggers, etc.
@@ -31,3 +38,12 @@ We offer the `make deps` command to make it easier for developers to get started
 - clang-format: we use clang-format to format all code in osquery
 - valgrind: performance is a top priority for osquery, so all code should be
 	thoroughly tested with valgrind
+
+## No latent tables
+
+Generating a virtual table should impact system performance. This is easier said than done as some tables may _seem_ inherently latent such as `SELECT * from suid_bin;` if you expectation is a complete filesystem traversal looking for binaries with suid permissions. Please read the osquery features and guide on [[latency and performance safety|latency-and-performance-safety]] and [[performance tools|performance-tooling]]. Some quick features include:
+* Performance regression and leak detection CI guards.
+* Blacklisting performance-impacting virtual tables.
+* Scheduled query optimization and profilling.
+* Query implementation isolation options.
+
