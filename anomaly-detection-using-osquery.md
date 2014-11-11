@@ -52,15 +52,17 @@ In November, Palo Alto Networks [discovered](http://researchcenter.paloaltonetwo
 If you have osquery deployed, you can search for their static IOCs (indicators of compromise):
 
 ```SQL
-SELECT * FROM launchd
-  WHERE path='/Library/LaunchDaemons/com.apple.machook_damon.plist'
-    OR path='/Library/LaunchDaemons/com.apple.globalupdate.plist';
+SELECT * 
+FROM launchd
+WHERE path = '/Library/LaunchDaemons/com.apple.machook_damon.plist'
+OR path = '/Library/LaunchDaemons/com.apple.globalupdate.plist';
 ```
 
 Better yet, you can generically detect Wirelurker or other malware that persist via launchd with the following scheduled query, which will keep track of new, unique additions to your infrastructure:
 
 ```SQL
 SELECT path, label, program_arguments, inetd_compatibility, root_directory
-  FROM launchd;
+FROM launchd;
 ```
 
+This has the distinct advantage of allowing you to detect malicious application like WireLurker based on their behaviors rather than specific IOCs.
