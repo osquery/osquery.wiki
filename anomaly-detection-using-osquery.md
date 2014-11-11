@@ -37,23 +37,25 @@ Looks like a pesky `/Applications/Wireshark.app` was added. So how do we see thi
 
 ## Logging Anomalies
 
-See [Log Aggregation](Log-Aggregation) for a short overview of collecting osquery logs.
+See the [Log Aggregation Guide](Log-Aggregation) for a short overview of collecting osquery logs. As a brief example, consider the following osqueryd log item:
 
-```
+```json
 {
-    action:  added 
-    calendarTime:  Fri Nov  7 09:42:42 2014 
-    columns: { 
-      name:  name 
-      path:  /Applications/Wireshark.app 
-   } 
-    hostname:  awesome-laptop.local 
-    name:  startup_items 
-    unixTime:  1415382685 
+    "name": "startup_items",
+    "action":  "added", 
+    "columns": { 
+      "name":  "Wireshark.app", 
+      "path":  "/Applications/Wireshark.app"
+    },
+    "hostname":  "awesome-laptop.local", 
+    "calendarTime":  "Fri Nov  7 09:42:42 2014",
+    "unixTime":  1415382685 
 }
 ```
 
-Now consider the recent WireLurker malware. Instead of searching for known launchd IOCs (which you can definitely do with osquery) [Palo Alto's WireLurkerDetector](https://github.com/PaloAltoNetworks-BD/WireLurkerDetector/blob/master/WireLurkerDetectorOSX.py):
+### WireLurker
+
+Let's consider the recent WireLurker malware. Instead of searching for known launchd IOCs (which you can definitely do with osquery), [Palo Alto's WireLurkerDetector](https://github.com/PaloAltoNetworks-BD/WireLurkerDetector/blob/master/WireLurkerDetectorOSX.py):
 ```
 /Library/LaunchDaemons/com.apple.machook_damon.plist
 /Library/LaunchDaemons/com.apple.globalupdate.plist
