@@ -11,6 +11,7 @@
 - **Deployment Guide**
   - [Introduction](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
   - [Deployment](https://github.com/facebook/osquery/wiki/Deployment)
+  - [Anomaly detection](https://github.com/facebook/osquery/wiki/anomaly-detection-using-osquery)
   - [Log Aggregation](https://github.com/facebook/osquery/wiki/Log-Aggregation)
   - [Configuration](https://github.com/facebook/osquery/wiki/configuration)
 - **Developer's Guide**
