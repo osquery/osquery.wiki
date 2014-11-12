@@ -41,10 +41,11 @@ schema([
     # each column can be creating inline for maximum
     # readability. declare the name of your column
     # as well as the type of the column. Currently
-    # supported options are "std::string and "int"
-    Column(name="hour", type="int"),
-    Column(name="minutes", type="int"),
-    Column(name="seconds", type="int"),
+    # supported options are INTEGER, BIGINT, TEXT, 
+    # DATE and DATETIME
+    Column("hour", INTEGER),
+    Column("minutes", INTEGER),
+    Column("seconds", INTEGER),
 ])
 
 # use the implementation function to declare where in
