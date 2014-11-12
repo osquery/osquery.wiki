@@ -148,3 +148,7 @@ Example output of `SELECT name, path, pid FROM processes;` (whitespace added for
 As previously mentioned, osqueryd's _application logs_ are written to the filesystem. If you want to aggregate and collect these logs from the filesystem, you can use an agent like fluentd, rsyslog, logstash, or Splunk universal forwarder.
 
 For the _results logs_, if you prefer to directly transport your logs to something like Scribe or Flume, you can utilize the plugin architecture and [[use a logger plugin|registering-logger-plugins]].
+
+## Uniquely identifying hosts
+
+If you need a way to uniquely identify hosts embedded into osqueryd's results log, then the `--host_identifier` flag is what you're looking for. By default, `--host_identifier` is set to "hostname". Quite intuitively, the host's hostname will be used as the host identifier in results logs. If hostnames are not unique or consistent in your environment, you can launch osqueryd with `--host_identifier=uuid`. On Linux, a new UUID will be generated and stored in RocksDB so that it persists across reboots. On OSX, this will attempt to use the hardware UUID and fail back to using a custom generated UUID if that fails.
