@@ -41,7 +41,7 @@ You must run `sudo make deps` to make sure you are pulling in the most-recent de
 
 ## No latent tables
 
-Generating a virtual table should impact system performance. This is easier said than done as some tables may _seem_ inherently latent such as `SELECT * from suid_bin;` if you expectation is a complete filesystem traversal looking for binaries with suid permissions. Please read the osquery features and guide on [[latency and performance safety|latency-and-performance-safety]] and [[performance tools|performance-tooling]]. Some quick features include:
+Generating a virtual table should NOT impact system performance. This is easier said than done as some tables may _seem_ inherently latent such as `SELECT * from suid_bin;` if your expectation is a complete filesystem traversal looking for binaries with suid permissions. Please read the osquery features and guide on [[latency and performance safety|latency-and-performance-safety]] and [[performance tools|performance-tooling]]. Some quick features include:
 * Performance regression and leak detection CI guards.
 * Blacklisting performance-impacting virtual tables.
 * Scheduled query optimization and profilling.
