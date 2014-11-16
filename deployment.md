@@ -65,4 +65,4 @@ You can now use your existing package distribution system ([JAMF](http://www.jam
 
 ### Additional customization
 
-If you want to modify the command-line arguments used to start osquery, modify the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) before you run `make_osx_package.sh`.
+If you want to modify the command-line arguments used to start osquery, copy and modify the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) which is included with this repository to suit your liking. When you run `make_osx_package.sh`, include a `-l`/`--launchd` flag which indicates the path of your new LaunchDaemon. If specified, this will be used instead of the default LaunchDaemon.
