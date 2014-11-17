@@ -1,10 +1,10 @@
 ## Introduction
 
-An osquery [[deployment|Deployment]] can help you establish a infrastructural baseline, allowing you to detect malicious anomalies via scheduled queries.
+An osquery [[deployment|Deployment]] can help you establish an infrastructural baseline, allowing you to detect malicious activity using scheduled queries.
 
-This will help you catch known bad ([WireLurker](http://bits.blogs.nytimes.com/2014/11/05/malicious-software-campaign-targets-apple-users-in-china/), IceFog, Imuler, etc), and more importantly, unknown bad.
+This approach will help you catch known malware ([WireLurker](http://bits.blogs.nytimes.com/2014/11/05/malicious-software-campaign-targets-apple-users-in-china/), IceFog, Imuler, etc), and more importantly, unknown malware.
 
-As an illustrative example, let's look at MacOSX startup items for a given laptop using [[oqueryi|using-osqueryi]]:
+As an illustrative example, let's look at Mac OS X startup items for a given laptop using [[osqueryi|using-osqueryi]]:
 
 ```
 SELECT * FROM startup_items;
@@ -42,7 +42,7 @@ Using the [Log Aggregation Guide](Log-Aggregation), you will receive log lines l
 }
 ```
 
-It's clear that a suspicious application called "Phone" was added to a host's set of startup items on Nov 7th at 09:42 AM.
+It's clear that a suspicious application called "Phone" was added to this host's set of startup items on Nov 7th at 09:42 AM.
 
 ### Case-study: WireLurker
 
@@ -57,11 +57,11 @@ WHERE path = '/Library/LaunchDaemons/com.apple.machook_damon.plist'
 OR path = '/Library/LaunchDaemons/com.apple.globalupdate.plist';
 ```
 
-Better yet, you can generically detect Wirelurker or other malware that persist via launchd with the following scheduled query, which will keep track of new, unique additions to your infrastructure:
+Better yet, you can generically detect WireLurker or other persistent malware using launchd and the following scheduled query, which will keep track of new, unique additions to your infrastructure:
 
 ```SQL
 SELECT path, label, program_arguments, inetd_compatibility, root_directory
 FROM launchd;
 ```
 
-This has the distinct advantage of allowing you to detect malicious application like WireLurker based on their behaviors rather than specific IOCs.
+This method has the distinct advantage of detecting malicious applications like WireLurker based on their behaviors rather than specific IOCs.
