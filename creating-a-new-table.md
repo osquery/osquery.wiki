@@ -82,16 +82,12 @@ Here is that code:
 // Copyright 2004-present Facebook. All Rights Reserved.
 
 #include <ctime>
-#include <boost/lexical_cast.hpp>
-#include "osquery/database.h"
-
-using std::string;
-using boost::lexical_cast;
+#include "osquery/tables.h"
 
 namespace osquery {
 namespace tables {
 
-QueryData genTime() {
+QueryData genTime(QueryContext &context) {
   Row r;
   QueryData results;
 
@@ -112,7 +108,7 @@ QueryData genTime() {
 Key points to remember:
 
 - Your implementation function should be in the `osquery::tables` namespace.
-- Your implementation function should accept no parameters and return an instance of `QueryData`
+- Your implementation function should accept on `QueryContext&` parameter and return an instance of `QueryData`
 
 #### What's a `QueryData` and `Row`?
 
