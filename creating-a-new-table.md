@@ -110,6 +110,34 @@ Key points to remember:
 - Your implementation function should be in the `osquery::tables` namespace.
 - Your implementation function should accept on `QueryContext&` parameter and return an instance of `QueryData`
 
+#### What's a `QueryContext`?
+
+The `QueryContext` data type is osquery's abstraction of the underlying SQL engine's query parsing. It is defined in [`include/osquery/tables.h`](https://github.com/facebook/osquery/blob/master/include/osquery/tables.h).
+
+The most important use of the context is query predicate constraints (e.g., `WHERE col = 'value'`). Some tables MUST have a predicate constraint, others may optionally use the constraints to increase performance. 
+
+Examples:
+
+`hash` requires a predicate, since the resultant rows are the hashes of the EQUALS or MATCHES constraint operators (`=`, `LIKE`). The table implementation includes:
+```cpp
+  auto paths = context.constraints["path"].getAll(EQUALS | MATCHES);
+  for (const auto& path_string : paths) {
+    boost::filesystem::path path = path_string;
+    [...]
+  }
+```
+
+`processes` optionally uses a predicate. A syscall to list process pids requires few resources. Enumerating `/proc` information and parsing environment/argument uses MANY resources. The table implementation includes:
+```cpp
+  for (auto &pid : pidlist) {
+    if (!context.constraints["pid"].matches<int>(pid)) {
+      // Optimize by not searching when a pid is a constraint.
+      continue;
+    }
+    [...]
+  } 
+```
+
 #### What's a `QueryData` and `Row`?
 
 Data types like `QueryData`, `Row`, `DiffResults`, etc. are osquery's built-in data result types. They're all defined in [`include/osquery/database/results.h`](https://github.com/facebook/osquery/blob/master/include/osquery/database/results.h).
