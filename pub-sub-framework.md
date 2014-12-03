@@ -27,8 +27,8 @@ Let's continue to use the inotify event publisher as an example. And let's imple
 ```python
 table_name("new_etc_files")
 schema([
-    Column(name="path", type="std::string"),
-    Column(name="time", type="std::string"),
+    Column("path", TEXT),
+    Column("time", TEXT),
 ])
 implementation("new_etc_files@NewETCFilesEventSubscriber::genTable")
 ```
@@ -36,7 +36,7 @@ implementation("new_etc_files@NewETCFilesEventSubscriber::genTable")
 Now with the simplest table spec possible, we need to write `NewETCFilesEventSubscriber`!
 
 ```cpp
-#include "osquery/database.h"
+#include <osquery/database.h>
 #include "osquery/events/linux/inotify.h"
 
 namespace osquery {
