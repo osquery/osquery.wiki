@@ -15,7 +15,7 @@ DEFINE_bool(you_are_awesome, true, "Ground truth for awesome.");  // DON'T DO TH
 Use the following wrapper:
 
 ```cpp
-#include "osquery/flags.h"
+#include <osquery/flags.h>
 
 DEFINE_osquery_flag(bool, you_are_awesome, true, "Ground truth for awesome.");
 ```
