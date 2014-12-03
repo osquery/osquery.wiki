@@ -25,13 +25,13 @@ A high-level overview:
 Once you've [[built the code|building-the-code]] and [[set up a config|using-osqueryd]], run the following command from the root of the osquery repository:
 
 ```
-$ ./tools/make_osx_package.sh -c ~/path/to/my/osquery.conf
+$ ./tools/deployment/make_osx_package.sh -c ~/path/to/my/osquery.conf
 ```
 
 This tool will recursively identify the specific versions of homebrew dependencies you used to compile osquery. The dependencies will be packaged into an OS X pkg installer, along with:
 
 - the osqueryi and osqueryd binaries
-- the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/com.facebook.osqueryd.plist) that is responsible for osqueryd
+- the [LaunchDaemon](https://github.com/facebook/osquery/blob/master/tools/deployment/com.facebook.osqueryd.plist) that is responsible for osqueryd
 - the osqueryd config file that was specified via the command line
 
 `make_osx_package.sh` uses homebrew to create an exact replica of your installed packages. This ensures osquery has it's specific dependencies bundled (ex: Boost 1.56.0), but also ensures that existing environment/system dependencies aren't clobbered.
@@ -41,7 +41,7 @@ If you have OSX hosts that are used for C++ development or have package managers
 Here is the output from us running `make_osx_package.sh`:
 
 ```
-$ ./tools/make_osx_package.sh -c ~/Desktop/osquery.conf
+$ ./tools/deployment/make_osx_package.sh -c ~/Desktop/osquery.conf
 [+] calculating dependency tree
 [+] copying dependencies
     - rocksdb (/usr/local/Cellar/rocksdb/3.5)
