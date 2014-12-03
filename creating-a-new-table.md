@@ -82,7 +82,7 @@ Here is that code:
 // Copyright 2004-present Facebook. All Rights Reserved.
 
 #include <ctime>
-#include "osquery/tables.h"
+#include <osquery/tables.h>
 
 namespace osquery {
 namespace tables {
