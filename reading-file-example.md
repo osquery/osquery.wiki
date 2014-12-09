@@ -5,7 +5,7 @@ Consider the following example for reading a file from the filesystem:
 ```cpp
 #include <iostream>
 #include <string>
-#include "osquery/filesystem.h"
+#include <osquery/filesystem.h>
 
 const std::string kPath = "/foo/bar.txt"
 
@@ -34,7 +34,7 @@ In order to internalize the main API, consider the same example without error ch
 ```cpp
 #include <iostream>
 #include <string>
-#include "osquery/filesystem.h"
+#include <osquery/filesystem.h>
 
 int main(int argc, char* argv[]) {
   std::string content;
