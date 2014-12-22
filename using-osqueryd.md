@@ -12,6 +12,10 @@ Here is an example config:
 
 ```json
 {
+  "options": {
+    "host_identifier": "hostname",
+    "schedule_splay_percent": 10
+  },
   "scheduledQueries": [
     {
       "name": "macosx_kextstat",
