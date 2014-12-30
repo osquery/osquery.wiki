@@ -30,7 +30,7 @@ make package
 
 ## Sub-components
 ### Kernel instrumentation
-osquery's first bit of linux kernel instrumentation consists of camb (pronounce <i>CAM-bee</i>), which is a kernel module that exposes via sysfs some kernel integrity information. It currently lives out-of-tree. The below guide probably works on all modern versions of linux, but has been tested on 64-bit Ubuntu.
+osquery's first bit of linux kernel instrumentation consists of camb (pronounce <i>CAM-bee</i>), which is a kernel module that exposes via sysfs some kernel integrity information. It currently lives out-of-tree. The below guide has been tested on 64-bit Ubuntu, but probably works with other distros with minor tweaking.
 
 Build requirements:
 
