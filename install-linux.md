@@ -28,6 +28,23 @@ make
 make package
 ```
 
+## Sub-components
+### Kernel instrumentation
+osquery's first bit of linux kernel instrumentation consists of camb (pronounce <i>CAM-bee</i>), which is a kernel module that currently lives out-of-tree. The below steps at least work on modern versions of Ubuntu.
+
+Build requirements:
+
+1. Linux kernel headers
+1. System.map file for a built kernel
+
+Build steps:
+
+1. git clone https://github.com/facebook/osquery.git
+1. sudo apt-get install -y linux-headers-$(uname -r)
+1. sudo make SMAP=/boot/System.map-$(uname -r) KDIR=/lib/modules/$(uname -r)/build
+1. sudo insmod camb.ko
+1. cat /sys/kernel/camb/text_segment_hash
+
 # Deployment
 
 If you're interested in using osquery to monitor Linux servers in a production environment, see the [deployment guide](https://github.com/facebook/osquery/wiki/Deployment#linux).
