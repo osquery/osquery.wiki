@@ -45,6 +45,7 @@ Build steps:
 1. sudo make SMAP=/boot/System.map-$(uname -r) KDIR=/lib/modules/$(uname -r)/build
 
 Install steps:
+
 1. sudo insmod camb.ko
 
 # Deployment
