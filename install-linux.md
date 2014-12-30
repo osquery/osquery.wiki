@@ -41,9 +41,11 @@ Build steps:
 
 1. git clone https://github.com/facebook/osquery.git
 1. sudo apt-get install -y linux-headers-$(uname -r)
+1. cd kernel/linux
 1. sudo make SMAP=/boot/System.map-$(uname -r) KDIR=/lib/modules/$(uname -r)/build
+
+Install steps:
 1. sudo insmod camb.ko
-1. cat /sys/kernel/camb/text_segment_hash
 
 # Deployment
 
