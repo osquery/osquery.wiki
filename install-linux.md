@@ -30,7 +30,7 @@ make package
 
 ## Sub-components
 
-* [Linux Kernel instrumentation]()
+* [Linux Kernel instrumentation](https://github.com/facebook/osquery/wiki/Linux-Kernel)
 
 # Deployment
 
