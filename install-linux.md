@@ -23,7 +23,7 @@ Once you have logged into the vagrant box, run the following to create a package
 
 ```
 cd /vagrant
-sudo make deps
+make deps
 make
 make package
 ```
