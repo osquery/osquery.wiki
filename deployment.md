@@ -1,4 +1,4 @@
-# Important note
+# osquery Deployment
 
 Prior to distributing osquery to your infrastructure, please:
 
@@ -13,12 +13,6 @@ Build a a package by following the instructions [[here|install-linux]].
 You can now distribute and install the package across your infrastructure. Note that today, although we offer vagrant virtual machines to compile osquery, on older versions of some operating systems, some of our dependencies don't have nice packages in mainline. For development, to get around this, we compile our dependencies from source. We don't offer packages for our dependencies right now (although we're actively working on it) so if you want to distribute osquery on Linux, distributing the binary dependencies is implied. 
 
 # OSX
-
-A high-level overview:
-
-- leverage homebrew to install all build dependencies
-- distribute all dependencies with a packaged build
-- don't conflict with existing package manager installations
 
 ### Creating a package for your organization
 
@@ -43,7 +37,6 @@ $ ./tools/deployment/make_osx_package.sh -c ~/Desktop/osquery.conf
 [+] copying osquery configurations
 [+] finalizing preinstall and postinstall scripts
 [+] creating package
-[+] package created at
 [+] package created at ~/git/osquery/osqueryd.pkg
 ```
 
