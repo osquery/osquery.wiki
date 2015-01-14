@@ -35,6 +35,9 @@ For our time exercise, it would look like the following:
 # your table is
 table_name("time")
 
+# provide a short "one line" description
+description("Returns the current hour, minutes, and seconds.")
+
 # define your schema using the schema function, which 
 # accepts a list of Column instances
 schema([
@@ -43,9 +46,9 @@ schema([
     # as well as the type of the column. Currently
     # supported options are INTEGER, BIGINT, TEXT, 
     # DATE and DATETIME
-    Column("hour", INTEGER),
-    Column("minutes", INTEGER),
-    Column("seconds", INTEGER),
+    Column("hour", INTEGER, "The current hour"),
+    Column("minutes", INTEGER, "The current minutes past the hour"),
+    Column("seconds", INTEGER, "The current seconds past the minute"),
 ])
 
 # use the implementation function to declare where in
