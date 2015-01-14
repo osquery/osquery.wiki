@@ -75,6 +75,13 @@ You may be wondering how osquery handles cross-platform support while still allo
 - Mac OS X specific table specs are stored in [`osquery/tables/specs/darwin/`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/darwin)
 - Linux specific table specs are stored in [`osquery/tables/specs/linux/`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/linux)
 
+osquery supports Ubuntu/CentOS-specific tables too:
+
+- Ubuntu [`osquery/tables/specs/ubuntu/`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/ubuntu)
+- CentOS [`osquery/tables/specs/centos/`](https://github.com/facebook/osquery/tree/master/osquery/tables/specs/centos)
+
+Note: the CMake build provides custom defines for each platform and platform version.
+
 ### Creating your implementation
 
 As indicated in the spec file, our implementation will be in a function called `genTime` in the file `osquery/tables/utility/time.cpp`.
