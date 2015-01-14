@@ -29,24 +29,8 @@ make package
 ```
 
 ## Sub-components
-### Kernel instrumentation
-osquery's first bit of linux kernel instrumentation consists of camb (pronounce <i>CAM-bee</i>), which is a kernel module that exposes via sysfs some kernel integrity information. It currently lives out-of-tree. The below guide has been tested on 64-bit Ubuntu, but probably works with other distros with minor tweaking.
 
-Build requirements:
-
-1. Linux kernel headers
-1. System.map file for a built kernel
-
-Build steps:
-
-1. git clone https://github.com/facebook/osquery.git
-1. sudo apt-get install -y linux-headers-$(uname -r)
-1. cd kernel/linux
-1. sudo make SMAP=/boot/System.map-$(uname -r) KDIR=/lib/modules/$(uname -r)/build
-
-Install steps:
-
-1. sudo insmod camb.ko
+* [Linux Kernel instrumentation]()
 
 # Deployment
 
