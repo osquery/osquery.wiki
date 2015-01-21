@@ -31,8 +31,8 @@ osquery>
 
 Administrative commands are prefixed with a '.'
 * to list all tables, use `.tables`
-* to list table schema, use `PRAGMA table_info(TABLE_NAME);`
-* to list of commands, use `.help`
+* to list the schema (columns, types) of a specific table, use `pragma table_info(table_name);`
+* to list all available commands, use `.help`
 * to exit the console, use `.exit`
 
 Here is some example output:
