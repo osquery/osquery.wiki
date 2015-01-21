@@ -2,7 +2,7 @@ osqueryi is the interactive query console which comes with osquery.
 
 ### Executing SQL queries
 
-osqueryi lets you run commands and query osquery tables.
+osqueryi lets you run commands and query osquery tables. See the [table API](http://osquery.io/tables/) for a complete list of tables, types, and column descriptions.
 
 For SQL syntax help, see [SQL as understood by SQLite](http://www.sqlite.org/lang.html).
 
