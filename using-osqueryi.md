@@ -30,32 +30,43 @@ osquery>
 ### Getting help
 
 Administrative commands are prefixed with a '.'
-* to list all tables, use ".tables"
-* to list of commands, use ".help"
-* to exit the console, use ".exit"
+* to list all tables, use `.tables`
+* to list table schema, use `PRAGMA table_info(TABLE_NAME);`
+* to list of commands, use `.help`
+* to exit the console, use `.exit`
 
 Here is some example output:
 
 ```
 osquery> .tables
-  => alf
-  => alf_exceptions
-  => alf_explicit_auths
   => alf_services
   => apps
   => ca_certs
   => etc_hosts
   => interface_addresses
   => interface_details
-  => kextstat
-  => last
+  => kernel_extensions
   => launchd
   => listening_ports
   => nvram
-  => osx_version
   => processes
   => routes
-  => time
+[...]
+osquery> PRAGMA table_info(routes);
+
++-----+-------------+---------+---------+------------+----+
+| cid | name        | type    | notnull | dflt_value | pk |
++-----+-------------+---------+---------+------------+----+
+| 0   | destination | TEXT    | 0       |            | 0  |
+| 1   | netmask     | TEXT    | 0       |            | 0  |
+| 2   | gateway     | TEXT    | 0       |            | 0  |
+| 3   | source      | TEXT    | 0       |            | 0  |
+| 4   | flags       | INTEGER | 0       |            | 0  |
+| 5   | interface   | TEXT    | 0       |            | 0  |
+| 6   | mtu         | INTEGER | 0       |            | 0  |
+| 7   | metric      | INTEGER | 0       |            | 0  |
+| 8   | type        | TEXT    | 0       |            | 0  |
++-----+-------------+---------+---------+------------+----+
 osquery> .help
 .backup ?DB? FILE      Backup DB (default "main") to FILE
 .bail ON|OFF           Stop after hitting an error.  Default OFF
