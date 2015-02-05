@@ -22,8 +22,8 @@ class InternalConfigPlugin : public ConfigPlugin {
   virtual ~InternalConfigPlugin() {}
 };
 
-REGISTER_CONFIG_PLUGIN("internal", std::make_shared<osquery::InternalConfigPlugin>());
+REGISTER(InternalConfigPlugin, "config", "internal");
 }
 ```
 
-Essentially, you're just implementing `genConfig`. Once you have added a config plugin, it's automatically built into the available options for `--config_retriever`. This is done by the call to `REGISTER_CONFIG_PLUGIN`.
+Essentially, you're just implementing `genConfig`. Once you have added a config plugin, it's automatically built into the available options for `--config_retriever`. This is done by the call to `REGISTER`.
