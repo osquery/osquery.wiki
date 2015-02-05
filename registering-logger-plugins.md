@@ -5,7 +5,7 @@ If you'd like to use services like [scribe](https://github.com/facebookarchive/s
 Consider the following example for logging results to the application's info log:
 
 ```cpp
-#include "osquery/logger/plugin.h"
+#include <osquery/logger.h>
 #include <glog/logging.h>
 
 namespace osquery {
@@ -20,10 +20,10 @@ class GlogPlugin : public LoggerPlugin {
   virtual ~GlogPlugin() {}
 };
 
-REGISTER_LOGGER_PLUGIN("glog", std::make_shared<osquery::GlogPlugin>());
+REGISTER(GlogPlugin, "logger", "glog");
 }
 ```
 
 Essentially, you're just implementing `logString`.
 
-Once you you have built a logger plugin, it's automatically built into the available options for `--log_receiver` as a result of your `REGISTER_LOGGER_PLUGIN` call. That's it.
+Once you you have built a logger plugin, it's automatically built into the available options for `--log_receiver` as a result of your `REGISTER` call. That's it.
