@@ -8,8 +8,8 @@ The basic configuration for osqueryd is a JSON file. This developer tutorial wil
 
 ```cpp
 ## Note 1: REQUIRED includes
-#include "osquery/config/plugin.h"
-#include "osquery/flags.h"
+#include <osquery/config.h>
+#include <osquery/flags.h>
 
 namespace osquery {
 
@@ -37,8 +37,7 @@ class FilesystemConfigPlugin : public ConfigPlugin {
 };
 
 ## Note 5: Register the plugin
-REGISTER_CONFIG_PLUGIN("filesystem",
-                       std::make_shared<osquery::FilesystemConfigPlugin>());
+REGISTER(FilesystemConfigPlugin, "config", "filesystem");
 }
 ```
 
@@ -56,4 +55,4 @@ The filesystem plugin is very very since the config plugin architecture expects 
 
 Add the source to `./osquery/config/plugins/CMakeLists.txt` and it will be compiled and linked.
 
-Now when starting `osqueryd` you may use `--config-retriever=yourconfigpluginname` where the name is the string identifier used in `REGISTER_CONFIG_PLUGIN`.
+Now when starting `osqueryd` you may use `--config-retriever=yourconfigpluginname` where the name is the string identifier used in `REGISTER`.
