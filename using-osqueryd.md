@@ -19,7 +19,7 @@ Here is an example config:
   "scheduledQueries": [
     {
       "name": "macosx_kextstat",
-      "query": "SELECT * FROM kextstat;",
+      "query": "SELECT * FROM kernel_extensions;",
       "interval": 10
     },
     {
