@@ -26,7 +26,7 @@ We offer the `make deps` command to make it easier for developers to get started
 
 When trying to make, if you encounter:
 ```
-Requested dependencies may have changed, run: sudo make deps
+Requested dependencies may have changed, run: make deps
 ```
 
 You must run `sudo make deps` to make sure you are pulling in the most-recent dependency assumptions. This error typically means a new virtual table has been added that includes new third-party development libraries.
