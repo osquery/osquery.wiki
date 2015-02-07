@@ -55,4 +55,4 @@ The filesystem plugin is very very since the config plugin architecture expects 
 
 Add the source to `./osquery/config/plugins/CMakeLists.txt` and it will be compiled and linked.
 
-Now when starting `osqueryd` you may use `--config-plugin=yourconfigpluginname` where the name is the string identifier used in `REGISTER`.
+Now when starting `osqueryd` you may use `--config_plugin=yourconfigpluginname` where the name is the string identifier used in `REGISTER`.
