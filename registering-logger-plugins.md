@@ -26,4 +26,4 @@ REGISTER(GlogPlugin, "logger", "glog");
 
 Essentially, you're just implementing `logString`.
 
-Once you you have built a logger plugin, it's automatically built into the available options for `--log_receiver` as a result of your `REGISTER` call. That's it.
+Once you you have built a logger plugin, it's automatically built into the available options for `--logger_plugin` as a result of your `REGISTER` call. That's it.
