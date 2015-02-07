@@ -26,4 +26,4 @@ REGISTER(InternalConfigPlugin, "config", "internal");
 }
 ```
 
-Essentially, you're just implementing `genConfig`. Once you have added a config plugin, it's automatically built into the available options for `--config_retriever`. This is done by the call to `REGISTER`.
+Essentially, you're just implementing `genConfig`. Once you have added a config plugin, it's automatically built into the available options for `--config_plugin`. This is done by the call to `REGISTER`.
