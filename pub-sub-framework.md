@@ -42,10 +42,12 @@ Now with the simplest table spec possible, we need to write `NewETCFilesEventSub
 namespace osquery {
 namespace tables {
 
-class NewETCFilesEventSubscriber : public EventSubscriber {
-  DECLARE_EVENTSUBSCRIBER(NewETCFilesEventSubscriber, INotifyEventPublisher);
+class NewETCFilesEventSubscriber : public EventSubscriber<INotifyEventPublisher> {
+  // Add boilerplate code with the DECLARE_SUBSCRIBER macro.
+  DECLARE_SUBSCRIBER("passwd_changes");
 
  public:
+  // Implement the pure virtual init interface.
   void init();
 };
 ```
@@ -55,33 +57,33 @@ Done! Well, not exactly. Using the `DECLARE_EVENTSUBSCRIBER` macro will add boil
 Let's implement `NewETCFilesEventSubscriber::init()` to add the subscription:
 
 ```cpp
-void PasswdChangesEventSubscriber::init() {
-  auto mc = INotifyEventPublisher::createSubscriptionContext();
-  mc->path = "/etc";
-  mc->recursive = true;
-  mc->mask = IN_CREATE;
-  BIND_CALLBACK(Callback, mc);
+void NewETCFilesEventSubscriber::init() {
+  // We templated our subscriber to create an inotify publisher-specific 
+  // subscription context.
+  auto sc = createSubscriptionContext();
+  sc->path = "/etc";
+  sc->recursive = true;
+  // 'mask' is specific to inotify.
+  sc->mask = IN_CREATE;
+  subscribe(&NewETCFilesEventSubscriber::Callback, sc);
 }
 ```
 
 The final line in `init()` binds the subscription context to a callback, which we haven't defined or implemented. Let's modify the subscriber to include this callback:
 
 ```cpp
-class NewETCFilesEventSubscriber : public EventSubscriber {
-  DECLARE_EVENTSUBSCRIBER(NewETCFilesEventSubscriber, INotifyEventPublisher);
-  DECLARE_CALLBACK(Callback, INotifyEventContext);
+class NewETCFilesEventSubscriber : public EventSubscriber<INotifyEventPublisher> {
+  DECLARE_SUBSCRIBER("passwd_changes");
 
  public:
   void init();
-  Status Callback(const INotifyEventContextRef ec);
+  Status Callback(const INotifyEventContextRef& ec);
 };
 ```
 
-The `DECLARE_CALLBACK` macro includes more boilerplate code so the subscriber can implement a static method the publisher can call into and provide the appropriate event structure. This macro does NOT include the method definition, though it could, to maintain code readability and understanding.
+Now the call to `subscribe` is meaningful: If the publisher generates an event and if the event details match the subscription request details, e.g., `sc->path = "/etc";`, `sc->recursive = true;`, scc->mask = IN_CREATE;`, or new files all subfolders within `/etc`, `Callback` will "fire".
 
-Now the call to `BIND_CALLBACK` is meaningful: If the publisher generates an event and the event details match the subscription request details, e.g., `mc->path = "/etc";`, `mc->recursive = true;`, `mc->mask = IN_CREATE;`, or new files all subfolders within `/etc`.
-
-Finally, we must implement the callback. The callback is responsible for turning the event information into an osquery `Row` data structure and saving that to the backing store. Such that, at query time the rows can be fetched and returned to the caller.
+Finally, we must implement the callback. The callback is responsible for turning the event information into an osquery `Row` data structure and saving that to the backing store (RocksDB). Such that, at query time the rows can be fetched and returned to the caller.
 
 ```cpp
 Status NewETCFilesEventSubscriber::Callback(const INotifyEventContextRef ec) {
