@@ -14,7 +14,7 @@ The basic configuration for osqueryd is a JSON file. This developer tutorial wil
 namespace osquery {
 
 // Note 2: Setup any invocation arguments
-DEFINE_osquery_flag(string, config_path, "osquery.conf", "Path to config");
+FLAG(string, config_path, "osquery.conf", "Path to config");
 
 // Note 3: Inherit from ConfigPlugin
 class FilesystemConfigPlugin : public ConfigPlugin {
