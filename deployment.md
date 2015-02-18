@@ -2,17 +2,20 @@
 
 Prior to distributing osquery to your infrastructure, please:
 
-* Verify you have a [[working build|building-the-code]]
 * Verify you understand your [[configuration options|using-osqueryd]]
-* Verify you have a good understanding of [[osqueryi|using-osqueryi]] and the commands and tables available to you
+* Verify you have a good understanding of [[osqueryi|using-osqueryi]] and the commands and tables available
 
-# Linux
+## Linux
 
-Build a a package by following the instructions [[here|install-linux]].
+Install the osquery repository, download the latest-stable package, or build a custom package by following the  [[install instructions|install-linux]].
 
-You can now distribute and install the package across your infrastructure. Note that today, although we offer vagrant virtual machines to compile osquery, on older versions of some operating systems, some of our dependencies don't have nice packages in mainline. For development, to get around this, we compile our dependencies from source. We don't offer packages for our dependencies right now (although we're actively working on it) so if you want to distribute osquery on Linux, distributing the binary dependencies is implied. 
+You can now distribute and install the package across your infrastructure. The few library dependencies are included with the package management metadata. The packages include init and example config files but in all cases the osqueryd daemon will install-disabled.
 
-# OSX
+## OS X
+
+Our recommended OS X install is through Homebrew, but this does not scale for large organizations. For large deployments we publish a latest-stable OS X PKG built from the latest Github-tagged release [[with instructions|install-os-x]].
+
+However, we also support building customized packages through our build process. We try to remove as many build confounds for OS X in our CMake logic.
 
 ### Creating a package for your organization
 
