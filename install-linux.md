@@ -32,10 +32,10 @@ make
 make package
 ```
 
-## Sub-components
+### Sub-components
 
 * [Linux Kernel instrumentation](https://github.com/facebook/osquery/wiki/Linux-Kernel)
 
-# Deployment
+## Deployment
 
 If you're interested in using osquery to monitor Linux servers in a production environment, see the [deployment guide](https://github.com/facebook/osquery/wiki/Deployment#linux).
