@@ -7,16 +7,16 @@ The basic configuration for osqueryd is a JSON file. This developer tutorial wil
 ### Filesystem config
 
 ```cpp
-## Note 1: REQUIRED includes
+// Note 1: REQUIRED includes
 #include <osquery/config.h>
 #include <osquery/flags.h>
 
 namespace osquery {
 
-## Note 2: Setup any invocation arguments
+// Note 2: Setup any invocation arguments
 DEFINE_osquery_flag(string, config_path, "osquery.conf", "Path to config");
 
-## Note 3: Inherit from ConfigPlugin
+// Note 3: Inherit from ConfigPlugin
 class FilesystemConfigPlugin : public ConfigPlugin {
  public:
   virtual std::pair<osquery::Status, std::string> genConfig() {
@@ -31,12 +31,12 @@ class FilesystemConfigPlugin : public ConfigPlugin {
     config.assign((std::istreambuf_iterator<char>(config_stream)),
                   std::istreambuf_iterator<char>());
 
-    ## Note 4: Return an osquery Status and JSON encoded config.
+    // Note 4: Return an osquery Status and JSON encoded config.
     return std::make_pair(Status(0, "OK"), config);
   }
 };
 
-## Note 5: Register the plugin
+// Note 5: Register the plugin
 REGISTER(FilesystemConfigPlugin, "config", "filesystem");
 }
 ```
