@@ -1,10 +1,14 @@
 # Installation
 
+## Downloads
+
+Each osquery tag (release) is published to yum and apt repositories for our supported operating systems: [osquery.io/downloads](http://osquery.io/downloads/)
+
+## Building from source
+
 osquery supports several distributions of Linux.
 
-For each supported distro, we supply vagrant infrastructure for creating native operating system packages.
-
-To create a package (e.g. a deb on Ubuntu or an rpm on CentOS), simply spin up a vagrant instance.
+For each supported distro, we supply vagrant infrastructure for creating native operating system packages. To create a package (e.g. a deb on Ubuntu or an rpm on CentOS), simply spin up a vagrant instance.
 
 For example:
 
