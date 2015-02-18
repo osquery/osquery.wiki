@@ -2,13 +2,13 @@ How do I add a command line flag/option/argument to osquery? Well, first familia
 
 [`include/osquery/flags.h`](https://github.com/facebook/osquery/blob/master/include/osquery/flags.h) contains a single wrapper for `gflags::DEFINE_` type style macros.
 
-osquery includes a simple wrapper for defining arguments/options/flags for the `osqueryd` daemon. The `osqueryi` shell may adopt the gflags-based model soon.
+osquery includes a simple wrapper for defining arguments/options/flags for the `osqueryd` daemon and shell.
 
 Instead of writing the normal gflags macro for defining a new option:
 
 ```cpp
 #include <gflags/gflags.h>
-
+// This is the WRONG way to define a flag in osquery.
 DEFINE_bool(you_are_awesome, true, "Ground truth for awesome.");  // DON'T DO THIS!
 ```
 
@@ -17,7 +17,7 @@ Use the following wrapper:
 ```cpp
 #include <osquery/flags.h>
 
-DEFINE_osquery_flag(bool, you_are_awesome, true, "Ground truth for awesome.");
+FLAG(bool, you_are_awesome, true, "Ground truth for awesome.");
 ```
 
 If you are declaring a flag before defining it, no change is needed. Use `DECLARE_bool(you_are_awesome);` like normal. There is no change for accessing the flag either. Use `if (FLAG_you_are_awesome)` like normal.
