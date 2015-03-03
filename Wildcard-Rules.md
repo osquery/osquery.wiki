@@ -1,5 +1,3 @@
-The osquery wildcard spec
-=
 osquery has a simplified wildcarding system for matching operating system directories and files.
 
 % - Match all
