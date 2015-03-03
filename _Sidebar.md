@@ -8,6 +8,7 @@
   - [Using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi)
   - [Using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd)
   - [Public API](https://github.com/facebook/osquery/wiki/public-api)
+  - [Wildcard Rules](https://github.com/facebook/osquery/wiki/wildcard-rules)
 - **Deployment Guide**
   - [Introduction](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
   - [Deployment](https://github.com/facebook/osquery/wiki/Deployment)
