@@ -4,7 +4,9 @@ For details on how osqueryd schedules queries and loads information from a confi
 
 The basic configuration for osqueryd is a JSON file. This developer tutorial will walk through the JSON config plugin as a demonstration for creating new config inputs.
 
-### Filesystem config
+### Example: Filesystem config
+
+The following code is more-or-less the "filesystem" config plugin. This is the default config plugin, it simply reads JSON data from a flat file. Let's walk through the implementation:
 
 ```cpp
 // Note 1: REQUIRED includes
@@ -19,20 +21,20 @@ FLAG(string, config_path, "osquery.conf", "Path to config");
 // Note 3: Inherit from ConfigPlugin
 class FilesystemConfigPlugin : public ConfigPlugin {
  public:
-  virtual std::pair<osquery::Status, std::string> genConfig() {
-    std::string config;
+  osquery::Status genConfig(std::map<std::string, std::string>& config) {
+    std::string content;
+    std::ifstream content_stream(FLAGS_config_path);
 
-    std::ifstream config_stream(FLAGS_config_path);
+    content_stream.seekg(0, std::ios::end);
+    content.reserve(config_stream.tellg());
+    content_stream.seekg(0, std::ios::beg);
 
-    config_stream.seekg(0, std::ios::end);
-    config.reserve(config_stream.tellg());
-    config_stream.seekg(0, std::ios::beg);
-
-    config.assign((std::istreambuf_iterator<char>(config_stream)),
-                  std::istreambuf_iterator<char>());
+    content.assign((std::istreambuf_iterator<char>(content_stream)),
+                    std::istreambuf_iterator<char>());
 
     // Note 4: Return an osquery Status and JSON encoded config.
-    return std::make_pair(Status(0, "OK"), config);
+    content["default_source"] = std::move(content);
+    return Status(0, "OK");
   }
 };
 
@@ -44,12 +46,12 @@ REGISTER(FilesystemConfigPlugin, "config", "filesystem");
 There are 5 parts of a config plugin.
 
 - Include the plugin macros as well as command line argument macros.
-- If you config requires customization expose it as arguments.
-- Inherit from `ConfigPlugin` and implement: `std::pair<osquery::Status, std::string> genConfig()`.
-- Return an osquery status and JSON-encoded string.
+- If your config requires customization expose it as arguments.
+- Inherit from `ConfigPlugin` and implement: `osquery::Status genConfig(std::map<std::string, std::string>&)`.
+- Return an osquery Status and map of config sources to JSON-encoded strings.
 - Register the plugin using a string-identifier.
 
-The filesystem plugin is very very since the config plugin architecture expects config plugins to yield valid JSON. 
+The filesystem plugin is very very simple the config plugin architecture expects config plugins to yield valid JSON. 
 
 ## Using the plugin
 
