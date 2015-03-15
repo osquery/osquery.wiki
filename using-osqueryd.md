@@ -55,7 +55,7 @@ $ ls -l /var/log/osquery/
 total 24
 lrwxr-xr-x   1 root  wheel    77 Sep 30 17:37 osqueryd.INFO -> osqueryd.hostname.root.log.INFO.20140930-173730.97830
 -rw-r--r--   1 root  wheel  1226 Sep 30 17:37 osqueryd.hostname.root.log.INFO.20140930-173730.97830
--rw-r--r--   1 root  wheel   388 Sep 30 17:37 osqueryd.results.log
+-rw-------   1 root  wheel   388 Sep 30 17:37 osqueryd.results.log
 ```
 
 ### Application logs
