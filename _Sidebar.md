@@ -7,7 +7,6 @@
   - [Introduction](https://github.com/facebook/osquery/wiki/users-introduction)
   - [Using osqueryi](https://github.com/facebook/osquery/wiki/using-osqueryi)
   - [Using osqueryd](https://github.com/facebook/osquery/wiki/using-osqueryd)
-  - [Public API](https://github.com/facebook/osquery/wiki/public-api)
   - [Wildcard Rules](https://github.com/facebook/osquery/wiki/wildcard-rules)
 - **Deployment Guide**
   - [Introduction](https://github.com/facebook/osquery/wiki/internal-deployment-guide)
@@ -20,14 +19,16 @@
     - [Building the code](https://github.com/facebook/osquery/wiki/building-the-code)
     - [Contributing code](https://github.com/facebook/osquery/wiki/contributing-code)
     - [Formatting your code](https://github.com/facebook/osquery/wiki/formatting-your-code)
-    - [Unit tests](https://github.com/facebook/osquery/wiki/unit-tests)
     - [Creating a new table](https://github.com/facebook/osquery/wiki/creating-a-new-table)
-    - [Performance tooling](https://github.com/facebook/osquery/wiki/performance-tooling)
-    - [OS Event Publish Subscribe Framework](https://github.com/facebook/osquery/wiki/pub-sub-framework)
     - [Command-line flags](https://github.com/facebook/osquery/wiki/options-arguments)
-    - [Latency and performance safety](https://github.com/facebook/osquery/wiki/latency-and-performance-safety)
   - **Registering new plugins**
     - [Registering config plugins](https://github.com/facebook/osquery/wiki/registering-config-plugins)
     - [Registering logger plugins](https://github.com/facebook/osquery/wiki/registering-logger-plugins)
+    - [OS Event Publish Subscribe Framework](https://github.com/facebook/osquery/wiki/pub-sub-framework)
+  - **Testing**
+    - [Unit tests](https://github.com/facebook/osquery/wiki/unit-tests)
+    - [Performance tooling](https://github.com/facebook/osquery/wiki/performance-tooling)
+  - **SDK**
+    - [SDK API](https://github.com/facebook/osquery/wiki/public-api) 
   - **Examples**
     - [Reading files](https://github.com/facebook/osquery/wiki/reading-file-example)
