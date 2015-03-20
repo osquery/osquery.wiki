@@ -1,8 +1,8 @@
 ## Introduction
 
-The osquery "public API" is the set of osquery headers and a subset of the source "cpp" files implementing what we call osquery "core". The core code can be thought of the framework, it's almost everything except for the SQLite code and most table implementations. The public headers can be found in [`osquery/include/osquery/`](https://github.com/facebook/osquery/tree/master/include/osquery).
+The osquery "public API" is the set of osquery headers and a subset of the source "cpp" files implementing what we call osquery "core". The core code can be thought of as the framework, it's almost everything except for the SQLite code and most table implementations. The public headers can be found in [`osquery/include/osquery/`](https://github.com/facebook/osquery/tree/master/include/osquery).
 
-osquery is organized into a "core", "additional", and "testing" during a default build from source. We call the set of public headers implementing "core" the osquery SDK. This SDK can be used to build osquery outside of our CMake build system with a minimum set of dependencies. This organization better isolates OS API dependencies from development tools and libraries and provides a logical separation between code needed for extensions and module compiling.
+osquery is organized into a "core", "additional", and "testing" during a default build from source. We call the set of public headers implementing "core" the 'osquery SDK'. This SDK can be used to build osquery outside of our CMake build system with a minimum set of dependencies. This organization better isolates OS API dependencies from development tools and libraries and provides a logical separation between code needed for extensions and module compiling.
 
 The public API and SDK headers are documented via doxygen. To generate web-based documentation, you'll need to install doxygen, run `make docs` from the repository root, and open `./build/docs/html/index.html`. 
 
