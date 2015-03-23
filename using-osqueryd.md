@@ -8,6 +8,8 @@ osqueryd allows you to schedule queries for execution across your infrastructure
 
 By default, queries are read from a local JSON file. If you're interested in using your existing configuration management system with osqueryd, read the [[registering config plugins|registering-config-plugins]] guide.
 
+The default config plugin, "filesystem", reads `/etc/osquery/osquery.conf` on Linux and `/var/osquery/osquery.conf` on OS X. You may include additional config files in a directory `/etc/osquery/osquery.conf.d/` or `/var/osquery/osquery.conf.d/` respectively. If you set `--config_path=` to a different place entirely, osquery will search for a "filename" + ".d/" directory. 
+
 Here is an example config:
 
 ```json
