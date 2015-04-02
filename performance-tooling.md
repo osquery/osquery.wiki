@@ -25,17 +25,17 @@ Consider the following `osquery.conf`:
     },
     {
       "name": "all_kexts",
-      "query": "select name, version from kextstat;",
+      "query": "select name, version from kernel_extensions;",
       "interval": 60
     },
     {
       "name": "non_apple_kexts",
-      "query": "select * from kextstat where name not like 'com.apple.%' and name != '__kernel__';",
+      "query": "select * from kernel_extensions where name not like 'com.apple.%' and name != '__kernel__';",
       "interval": 60
     },
     {
       "name": "processes_binding_to_ports",
-      "query": "select distinct process.name, listening.port, listening.protocol, listening.family, listening.address, process.pid, proce$
+      "query": "select distinct process.name, listening.port, listening.protocol, listening.family, listening.address, process.pid, process.path, process.on_disk, process.parent, process.start_time from processes as process join listening_ports as listening on process.pid = listening.pid;",
       "interval": 60
     },
     {
@@ -53,7 +53,7 @@ For this we can use `./tools/profile.py` to profile the queries by running them 
 
 ```
 $ sudo -E python ./tools/profile.py --count 1 --rounds 4 --config osquery.conf
-Profiling query: select * from kextstat where name not like 'com.apple.%' and name != '__kernel__';
+Profiling query: select * from kernel_extensions where name not like 'com.apple.%' and name != '__kernel__';
 non_apple_kexts (1/4):  duration: 0 (0.513329029083)   cpu_time: 0 (0.12185088)   memory: 0 (6787072)   fds: 0 (4)   utilization: 1 (12.0)  
 non_apple_kexts (2/4):  duration: 0 (0.507598876953)   cpu_time: 0 (0.11338522)   memory: 0 (6807552)   fds: 0 (4)   utilization: 1 (11.15)  
 non_apple_kexts (3/4):  duration: 0 (0.514081001282)   cpu_time: 0 (0.160709296)   memory: 0 (6791168)   fds: 0 (4)   utilization: 1 (15.45)  
@@ -77,7 +77,7 @@ processes_not_on_disk (2/4):  duration: 0 (0.507596969604)   cpu_time: 0 (0.0329
 processes_not_on_disk (3/4):  duration: 0 (0.506883144379)   cpu_time: 0 (0.023162205)   memory: 0 (5992448)   fds: 0 (4)   utilization: 0 (2.2)  
 processes_not_on_disk (4/4):  duration: 0 (0.509166002274)   cpu_time: 0 (0.026498948)   memory: 0 (5984256)   fds: 0 (4)   utilization: 0 (2.5)  
 processes_not_on_disk   avg:  duration: 0 (0.509064018726)   cpu_time: 0 (0.03103858625)   memory: 0 (5980160.0)   fds: 0 (4.0)   utilization: 0 (2.875)  
-Profiling query: select name, version from kextstat;
+Profiling query: select name, version from kernel_extensions;
 all_kexts (1/4):  duration: 0 (0.505537033081)   cpu_time: 0 (0.098467126)   memory: 0 (6692864)   fds: 0 (4)   utilization: 1 (9.75)  
 all_kexts (2/4):  duration: 0 (0.505311012268)   cpu_time: 0 (0.103915444)   memory: 0 (6811648)   fds: 0 (4)   utilization: 1 (10.25)  
 all_kexts (3/4):  duration: 0 (0.506618022919)   cpu_time: 0 (0.106134466)   memory: 0 (6701056)   fds: 0 (4)   utilization: 1 (10.45)  
