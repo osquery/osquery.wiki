@@ -1,1 +1,1 @@
-Page moved: http://osquery.readthedocs.org/deployment/anomaly-detection/
+Page moved: https://osquery.readthedocs.org/deployment/anomaly-detection/
