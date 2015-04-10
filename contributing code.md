@@ -1,1 +1,0 @@
-For documentation on contributing to osquery, please read the [CONTRIBUTING.md](https://github.com/facebook/osquery/blob/master/CONTRIBUTING.md) file.

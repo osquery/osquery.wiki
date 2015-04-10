@@ -1,0 +1,1 @@
+Page moved: http://osquery.readthedocs.org/development/contributing-code/
