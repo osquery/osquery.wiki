@@ -1,0 +1,1 @@
+Page moved: http://osquery.readthedocs.org/deployment/log-aggregation/
