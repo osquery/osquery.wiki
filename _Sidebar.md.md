@@ -1,1 +1,1 @@
-Home
+http://osquery.rtfd.org
